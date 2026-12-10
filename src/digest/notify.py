@@ -37,11 +37,25 @@ def _feishu_payload(text: str) -> dict:
     return payload
 
 
-def _post(url: str, payload: dict, timeout: float = 15.0) -> bool:
+def _feishu_ok(data: dict) -> bool:
+    code = data.get("code", data.get("StatusCode", 0))
+    return code in (0, None)
+
+
+def _post(url: str, payload: dict, timeout: float = 15.0, check_code: bool = False) -> bool:
     try:
         with httpx.Client(timeout=timeout, trust_env=True) as client:
             response = client.post(url, json=payload)
             response.raise_for_status()
+            if check_code:
+                data = response.json()
+                if not _feishu_ok(data):
+                    log.warning(
+                        "feishu rejected message: code=%s msg=%s",
+                        data.get("code", data.get("StatusCode")),
+                        data.get("msg", data.get("StatusMessage", "")),
+                    )
+                    return False
         return True
     except Exception as exc:  # noqa: BLE001 - notification must not break publishing
         log.warning("notification failed: %s", exc)
@@ -74,7 +88,7 @@ def notify(digest: dict[str, Any], markdown: str, site_url: str = "") -> bool:
         if not url:
             log.warning("FEISHU_WEBHOOK is not set")
             return False
-        return _post(url, _feishu_payload(text))
+        return _post(url, _feishu_payload(text), check_code=True)
 
     if kind == "telegram":
         token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()

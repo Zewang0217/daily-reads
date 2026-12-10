@@ -59,3 +59,14 @@ def test_feishu_payload_signs_with_secret(monkeypatch):
     ).decode("utf-8")
     assert payload["sign"] == expected
     assert payload["content"] == {"text": "hello"}
+
+
+def test_feishu_ok_accepts_both_success_shapes():
+    assert notify_module._feishu_ok({"code": 0, "msg": "success"})
+    assert notify_module._feishu_ok({"StatusCode": 0, "StatusMessage": "success"})
+    assert notify_module._feishu_ok({})
+
+
+def test_feishu_ok_rejects_error_code():
+    assert not notify_module._feishu_ok({"code": 19021, "msg": "sign match fail"})
+    assert not notify_module._feishu_ok({"StatusCode": 19021, "StatusMessage": "sign match fail"})
