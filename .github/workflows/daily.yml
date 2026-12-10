@@ -50,6 +50,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           NOTIFY_TYPE: ${{ vars.NOTIFY_TYPE }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NOTIFY_WEBHOOK: ${{ secrets.NOTIFY_WEBHOOK }}

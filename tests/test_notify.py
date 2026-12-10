@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
+
 from digest import notify as notify_module
 from digest.notify import build_message
 from support import make_digest, make_digest_item
@@ -36,3 +40,22 @@ def test_build_message_contains_date_items_and_archive_link():
     assert "每日四篇 · 2026-12-10" in message
     assert "# body" in message
     assert "https://example.com/reads/" in message
+
+
+def test_feishu_payload_has_no_signature_without_secret(monkeypatch):
+    monkeypatch.delenv("FEISHU_SECRET", raising=False)
+    payload = notify_module._feishu_payload("hello")
+    assert payload["msg_type"] == "text"
+    assert payload["content"] == {"text": "hello"}
+    assert "sign" not in payload
+
+
+def test_feishu_payload_signs_with_secret(monkeypatch):
+    monkeypatch.setenv("FEISHU_SECRET", "s3cret")
+    payload = notify_module._feishu_payload("hello")
+    string_to_sign = f"{payload['timestamp']}\ns3cret"
+    expected = base64.b64encode(
+        hmac.new(string_to_sign.encode("utf-8"), digestmod=hashlib.sha256).digest()
+    ).decode("utf-8")
+    assert payload["sign"] == expected
+    assert payload["content"] == {"text": "hello"}

@@ -35,6 +35,7 @@ feeds:
   - {name: Shopify Engineering, url: "https://shopify.engineering/blog.atom", category: engineering, weight: 1.1}
   - {name: GitHub Engineering, url: "https://github.blog/engineering/feed/", category: engineering, weight: 1.1}
   - {name: 美团技术团队, url: "https://tech.meituan.com/feed/", category: engineering, weight: 1.2}
+  - {name: 阮一峰的网络日志, url: "https://www.ruanyifeng.com/blog/atom.xml", category: engineering, weight: 1.2}
 
   # 2. 系统设计与图解
   - {name: Architecture Notes, url: "https://architecturenotes.co/feed", category: design, weight: 1.1}
@@ -60,3 +61,6 @@ feeds:
   - {name: Hamel Husain, url: "https://hamel.dev/index.xml", category: product, weight: 1.1}
   - {name: Product Talk, url: "https://www.producttalk.org/feed/", category: product, weight: 1.0}
   - {name: SVPG, url: "https://www.svpg.com/feed/", category: product, weight: 1.0}
+  - {name: 少数派, url: "https://sspai.com/feed", category: product, weight: 0.9}
+  - {name: 极客公园, url: "https://www.geekpark.net/rss", category: product, weight: 0.8}
+  - {name: 量子位, url: "https://www.qbitai.com/feed", category: product, weight: 0.7}

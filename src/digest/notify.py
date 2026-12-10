@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
 import logging
 import os
+import time
 from typing import Any
 
 import httpx
@@ -17,6 +21,20 @@ def build_message(digest: dict[str, Any], markdown: str, site_url: str = "") -> 
     if site_url:
         footer = f"\n\n历史归档：{site_url.rstrip('/')}/"
     return header + markdown.strip() + footer
+
+
+def _feishu_payload(text: str) -> dict:
+    payload: dict[str, Any] = {"msg_type": "text", "content": {"text": text}}
+    secret = os.environ.get("FEISHU_SECRET", "").strip()
+    if secret:
+        timestamp = str(int(time.time()))
+        string_to_sign = f"{timestamp}\n{secret}"
+        digest = hmac.new(
+            string_to_sign.encode("utf-8"), digestmod=hashlib.sha256
+        ).digest()
+        payload["timestamp"] = timestamp
+        payload["sign"] = base64.b64encode(digest).decode("utf-8")
+    return payload
 
 
 def _post(url: str, payload: dict, timeout: float = 15.0) -> bool:
@@ -56,7 +74,7 @@ def notify(digest: dict[str, Any], markdown: str, site_url: str = "") -> bool:
         if not url:
             log.warning("FEISHU_WEBHOOK is not set")
             return False
-        return _post(url, {"msg_type": "text", "content": {"text": text}})
+        return _post(url, _feishu_payload(text))
 
     if kind == "telegram":
         token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()

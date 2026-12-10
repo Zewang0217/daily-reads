@@ -1,6 +1,6 @@
 # 每日四篇 · Daily Reads
 
-每天从 29 个工程 / 系统设计 / 管理 / 产品 & AI 信息源里抓 RSS，用 DeepSeek 选出 4 篇（四类各 1 篇），
+每天从 33 个工程 / 系统设计 / 管理 / 产品 & AI 信息源里抓 RSS，用 DeepSeek 选出 4 篇（四类各 1 篇），
 生成 Markdown 推送，并把全部历史发布成静态网站 + RSS。
 
 目标读者：工作日只有碎片时间、需要高信息密度输入的工程师。
@@ -22,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-  subgraph sources[29 个 RSS 源]
+  subgraph sources[33 个 RSS 源]
     A1[工程架构]
     A2[系统设计]
     A3[工程管理]
@@ -87,6 +87,7 @@ Secrets（Settings → Secrets and variables → Actions）：
 | --- | --- | --- |
 | `DEEPSEEK_API_KEY` | 是 | DeepSeek 控制台创建 |
 | `FEISHU_WEBHOOK` | 否 | 飞书群自定义机器人 Webhook |
+| `FEISHU_SECRET` | 否 | 机器人开启「签名校验」时填的密钥 |
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | 否 | Telegram 推送 |
 | `NOTIFY_WEBHOOK` | 否 | 通用 JSON Webhook |
 
@@ -130,6 +131,8 @@ GitHub Pages 对**私有仓库**的支持需要 GitHub Pro / Team / Enterprise�
 
 已用可访问的平替补齐：Netflix / Shopify / GitHub Engineering、Martin Fowler、Charity Majors、LeadDev、
 Latent Space、Ethan Mollick、Eugene Yan、Lilian Weng、Hamel Husain、Product Talk、SVPG、InfoQ 中文、美团技术团队。
+
+国内补充：阮一峰的网络日志（工程）、少数派（产品 taste）、极客公园（产品）、量子位（AI 前沿）。
 
 ## 目录结构
 
