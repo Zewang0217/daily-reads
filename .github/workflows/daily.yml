@@ -18,17 +18,34 @@ concurrency:
 jobs:
   digest:
     runs-on: ubuntu-latest
+    outputs:
+      generated: ${{ steps.guard.outputs.generated }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check API key
+        id: guard
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::DEEPSEEK_API_KEY is not configured; skipping today's digest"
+          else
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: astral-sh/setup-uv@v6
+        if: steps.guard.outputs.generated == 'true'
         with:
           enable-cache: true
 
       - name: Install dependencies
+        if: steps.guard.outputs.generated == 'true'
         run: uv sync --locked --no-dev
 
       - name: Generate digest and site
+        if: steps.guard.outputs.generated == 'true'
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-chat' }}
@@ -43,6 +60,7 @@ jobs:
           uv run python -m digest.main --date "$DATE"
 
       - name: Commit digest data
+        if: steps.guard.outputs.generated == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,12 +73,14 @@ jobs:
           fi
 
       - name: Upload Pages artifact
+        if: steps.guard.outputs.generated == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
   deploy:
     needs: digest
+    if: needs.digest.outputs.generated == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
