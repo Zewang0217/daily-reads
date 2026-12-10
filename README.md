@@ -77,7 +77,7 @@ uv run python -m digest.main --render-only
 
 `.github/workflows/daily.yml`：每天 `22:00 UTC`（北京时间 06:00）触发，也支持手动 `workflow_dispatch`。
 
-流程：抓取 → DeepSeek 选题 → 写 `digests/` + `data/` → 重建 `docs/` → 提交 → 部署 GitHub Pages → 推送聊天。
+流程：抓取 → DeepSeek 选题 → 写 `digests/` + `data/` → 重建 `docs/` → 提交（Pages 自动重建）→ 推送聊天。
 
 ### 需要的仓库配置
 
@@ -106,7 +106,7 @@ GitHub Pages 对**私有仓库**的支持需要 GitHub Pro / Team / Enterprise�
 2. **私有仓库 + GitHub Pro**：保持私有，直接启用 Pages（Source 选 GitHub Actions）。
 3. **私有仓库 + Cloudflare Pages**（免费）：Cloudflare 连接本仓库，构建目录填 `docs`、无构建命令；站点公开，仓库保持私有。
 
-启用 Pages 时 Source 选 **GitHub Actions**。部署步骤在 `docs/` 为空时也能通过（显示空状态页）。
+启用 Pages 时 Source 选 **Deploy from a branch**，分支 `main`、目录 `/docs`。部署步骤在 `docs/` 为空时也能通过（显示空状态页）。
 
 ## 配置信息源
 

@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: daily-digest
@@ -71,20 +69,3 @@ jobs:
             git commit -m "chore: digest $(TZ=Asia/Shanghai date +%F)"
             git push
           fi
-
-      - name: Upload Pages artifact
-        if: steps.guard.outputs.generated == 'true'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-  deploy:
-    needs: digest
-    if: needs.digest.outputs.generated == 'true'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
