@@ -1,0 +1,62 @@
+# 信息源配置。category 决定候选池分组，weight 影响预排序（只影响喂给模型的顺序，不决定终选）。
+# 失效源直接删除即可，抓取失败只记日志，不会中断当日任务。
+timezone: Asia/Shanghai
+window_days: 7        # 只看最近 N 天的文章
+seen_retention_days: 45
+max_per_feed: 3       # 单个源最多进候选池的篇数，防止高频博客挤占类别
+
+categories:
+  - id: engineering
+    name: 硬核工程与业务构建
+    hint: 大厂架构演进、高可用实践、产品完整构建复盘
+    keywords: [architecture, scale, reliability, migration, distributed, latency, production, incident, postgres, kafka, kubernetes, 架构, 高可用, 复盘, 性能, 故障]
+  - id: design
+    name: 系统设计与图解复刻
+    hint: 中间件原理、图文拆解、从零构建指南
+    keywords: [system design, internals, from scratch, how it works, diagram, protocol, database, cache, queue, storage, 原理, 图解, 从零, 中间件]
+  - id: management
+    name: 工程管理与团队交付
+    hint: Tech Lead 实战、敏捷流程、技术债与交付平衡
+    keywords: [team, leadership, manager, tech lead, hiring, growth, process, delivery, tech debt, on-call, planning, 团队, 管理, 交付, 技术债]
+  - id: product
+    name: 产品 Taste 与 Agent 前沿
+    hint: 产品直觉剖析、极简交互哲学、AI Agent 工程新范式
+    keywords: [product, taste, ux, agent, llm, ai, evals, prompt, 产品, 交互, 智能体, 模型]
+
+feeds:
+  # 1. 工程架构与大厂实战
+  - {name: The Pragmatic Engineer, url: "https://newsletter.pragmaticengineer.com/feed", category: engineering, weight: 1.3}
+  - {name: InfoQ, url: "https://feed.infoq.com/", category: engineering, weight: 1.1}
+  - {name: InfoQ 中文, url: "https://www.infoq.cn/feed", category: engineering, weight: 1.0}
+  - {name: Stripe Engineering, url: "https://stripe.com/blog/feed.rss", category: engineering, weight: 1.2}
+  - {name: Cloudflare Blog, url: "https://blog.cloudflare.com/rss/", category: engineering, weight: 1.2}
+  - {name: Refactoring, url: "https://refactoring.fm/feed", category: engineering, weight: 0.9}
+  - {name: Netflix Tech Blog, url: "https://netflixtechblog.com/feed", category: engineering, weight: 1.2}
+  - {name: Shopify Engineering, url: "https://shopify.engineering/blog.atom", category: engineering, weight: 1.1}
+  - {name: GitHub Engineering, url: "https://github.blog/engineering/feed/", category: engineering, weight: 1.1}
+  - {name: 美团技术团队, url: "https://tech.meituan.com/feed/", category: engineering, weight: 1.2}
+
+  # 2. 系统设计与图解
+  - {name: Architecture Notes, url: "https://architecturenotes.co/feed", category: design, weight: 1.1}
+  - {name: ByteByteGo, url: "https://blog.bytebytego.com/feed", category: design, weight: 1.0}
+  - {name: System Design Newsletter, url: "https://newsletter.systemdesign.one/feed", category: design, weight: 1.0}
+  - {name: High Scalability, url: "http://feeds.feedburner.com/HighScalability", category: design, weight: 1.1}
+  - {name: Martin Fowler, url: "https://martinfowler.com/feed.atom", category: design, weight: 1.3}
+
+  # 3. 工程管理与团队
+  - {name: Will Larson, url: "https://lethain.com/feeds/", category: management, weight: 1.3}
+  - {name: Rands in Repose, url: "https://randsinrepose.com/feed/", category: management, weight: 1.2}
+  - {name: Charity Majors, url: "https://charity.wtf/feed/", category: management, weight: 1.2}
+  - {name: LeadDev, url: "https://leaddev.com/feed", category: management, weight: 1.0}
+
+  # 4. 产品 Taste 与 Agent 前沿
+  - {name: Lenny's Newsletter, url: "https://www.lennysnewsletter.com/feed", category: product, weight: 1.1}
+  - {name: Simon Willison, url: "https://simonwillison.net/atom/everything/", category: product, weight: 1.3}
+  - {name: Latent Space, url: "https://www.latent.space/feed", category: product, weight: 1.1}
+  - {name: OpenAI, url: "https://openai.com/blog/rss.xml", category: product, weight: 1.2}
+  - {name: Ethan Mollick, url: "https://www.oneusefulthing.org/feed", category: product, weight: 1.1}
+  - {name: Eugene Yan, url: "https://eugeneyan.com/rss/", category: product, weight: 1.2}
+  - {name: Lilian Weng, url: "https://lilianweng.github.io/index.xml", category: product, weight: 1.2}
+  - {name: Hamel Husain, url: "https://hamel.dev/index.xml", category: product, weight: 1.1}
+  - {name: Product Talk, url: "https://www.producttalk.org/feed/", category: product, weight: 1.0}
+  - {name: SVPG, url: "https://www.svpg.com/feed/", category: product, weight: 1.0}

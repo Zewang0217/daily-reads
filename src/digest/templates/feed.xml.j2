@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>每日四篇 · Daily Reads</title>
+    <link>{{ site_url }}/</link>
+    <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>{{ build_date }}</lastBuildDate>
+    {% for item in items %}
+    <item>
+      <title>{{ item.title_zh }}{% if item.title_en %}（{{ item.title_en }}）{% endif %}</title>
+      <link>{{ item.url }}</link>
+      <guid isPermaLink="true">{{ item.url }}</guid>
+      <pubDate>{{ item.pub_date }}</pubDate>
+      <category>{{ item.category }}</category>
+      <description>{{ item.insight }} 阅读价值：{{ item.value }}（来源：{{ item.source }}）</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

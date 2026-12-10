@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>每日四篇 · Daily Reads</title>
+    <meta name="description" content="每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="alternate" type="application/rss+xml" title="每日四篇" href="feed.xml">
+    <meta property="og:title" content="每日四篇 · Daily Reads">
+    <meta property="og:description" content="每天 4 篇精选技术阅读，覆盖工程、系统设计、管理与产品。">
+    <meta property="og:type" content="website">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div>
+          <h1 class="site-title"><a href="./">每日四篇</a></h1>
+          <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
+        </div>
+        <p class="stats">{{ total_days }} 天 / {{ total_items }} 篇</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      {% if not days %}
+      <p class="empty">还没有生成记录。运行 <code>uv run python -m digest.main</code> 生成第一期。</p>
+      {% else %}
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="搜索标题、洞察、来源…" aria-label="搜索文章">
+        <div class="chips" role="group" aria-label="按类别筛选">
+          <button class="chip is-active" data-cat="all">全部</button>
+          {% for category in categories %}
+          <button class="chip" data-cat="{{ category.id }}">{{ category.name }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% for day in days %}
+      <section class="day" id="{{ day.date }}">
+        <h2 class="day-title">
+          <time datetime="{{ day.date }}">{{ day.date }}</time>
+          <span class="weekday">{{ day.weekday }}</span>
+          <span class="day-count">{{ day["items"] | length }} 篇</span>
+        </h2>
+        {% for item in day["items"] %}
+        <article class="card cat-{{ item.category_id }}" data-cat="{{ item.category_id }}">
+          <div class="card-top">
+            <span class="badge">{{ item.category }}</span>
+            <span class="source">{{ item.source }}</span>
+          </div>
+          <h3 class="card-title">
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title_zh }}</a>
+            {% if item.title_en %}<span class="en">{{ item.title_en }}</span>{% endif %}
+          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>{{ item.insight }}</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>{{ item.value }}</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">{{ item.minutes }} 分钟</span>
+            <a class="read" href="{{ item.url }}" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endfor %}
+      {% endif %}
+    </main>
+
+    <footer class="wrap site-footer">
+      <p>每日 06:00 (Asia/Shanghai) 自动生成 · <a href="feed.xml">RSS 订阅</a> · 历史全部保留在本页</p>
+      {% if site_url %}<p><a href="{{ site_url }}/">线上站点</a></p>{% endif %}
+    </footer>
+
+    {% if days %}
+    <script>
+      (function () {
+        var input = document.getElementById('q');
+        if (!input) return;
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+        var days = Array.prototype.slice.call(document.querySelectorAll('.day'));
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var active = 'all';
+
+        function apply() {
+          var term = input.value.trim().toLowerCase();
+          cards.forEach(function (card) {
+            var matchesCat = active === 'all' || card.dataset.cat === active;
+            var matchesTerm = !term || card.textContent.toLowerCase().indexOf(term) !== -1;
+            card.hidden = !(matchesCat && matchesTerm);
+          });
+          days.forEach(function (day) {
+            day.hidden = day.querySelectorAll('.card:not([hidden])').length === 0;
+          });
+        }
+
+        input.addEventListener('input', apply);
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            active = chip.dataset.cat;
+            chips.forEach(function (other) {
+              other.classList.toggle('is-active', other === chip);
+            });
+            apply();
+          });
+        });
+      })();
+    </script>
+    {% endif %}
+  </body>
+</html>
