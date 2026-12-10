@@ -23,8 +23,7 @@ def build_message(digest: dict[str, Any], markdown: str, site_url: str = "") -> 
     return header + markdown.strip() + footer
 
 
-def _feishu_payload(text: str) -> dict:
-    payload: dict[str, Any] = {"msg_type": "text", "content": {"text": text}}
+def _feishu_envelope(payload: dict[str, Any]) -> dict[str, Any]:
     secret = os.environ.get("FEISHU_SECRET", "").strip()
     if secret:
         timestamp = str(int(time.time()))
@@ -35,6 +34,55 @@ def _feishu_payload(text: str) -> dict:
         payload["timestamp"] = timestamp
         payload["sign"] = base64.b64encode(digest).decode("utf-8")
     return payload
+
+
+def _feishu_payload(text: str) -> dict:
+    return _feishu_envelope({"msg_type": "text", "content": {"text": text}})
+
+
+def _feishu_card_payload(digest: dict[str, Any], site_url: str = "") -> dict:
+    elements: list[dict[str, Any]] = []
+    for index, item in enumerate(digest["items"]):
+        if index:
+            elements.append({"tag": "hr"})
+        title = f"**{item['category']}** ｜ {item['title_zh']}"
+        if item.get("title_en"):
+            title += f"（{item['title_en']}）"
+        body = "\n".join(
+            [
+                title,
+                f"**核心洞察**：{item['insight']}",
+                f"**阅读价值**：{item['value']}",
+                f"[阅读原文 →]({item['url']}) · 预计 {item['minutes']} 分钟",
+            ]
+        )
+        elements.append({"tag": "div", "text": {"tag": "lark_md", "content": body}})
+
+    if site_url:
+        elements.append({"tag": "hr"})
+        elements.append(
+            {
+                "tag": "action",
+                "actions": [
+                    {
+                        "tag": "button",
+                        "text": {"tag": "plain_text", "content": "查看全部历史"},
+                        "url": site_url.rstrip("/") + "/",
+                        "type": "default",
+                    }
+                ],
+            }
+        )
+
+    card = {
+        "config": {"wide_screen_mode": True},
+        "header": {
+            "template": "blue",
+            "title": {"tag": "plain_text", "content": f"每日四篇 · {digest['date']}"},
+        },
+        "elements": elements,
+    }
+    return _feishu_envelope({"msg_type": "interactive", "card": card})
 
 
 def _feishu_ok(data: dict) -> bool:
@@ -88,7 +136,7 @@ def notify(digest: dict[str, Any], markdown: str, site_url: str = "") -> bool:
         if not url:
             log.warning("FEISHU_WEBHOOK is not set")
             return False
-        return _post(url, _feishu_payload(text), check_code=True)
+        return _post(url, _feishu_card_payload(digest, site_url), check_code=True)
 
     if kind == "telegram":
         token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()

@@ -70,3 +70,25 @@ def test_feishu_ok_accepts_both_success_shapes():
 def test_feishu_ok_rejects_error_code():
     assert not notify_module._feishu_ok({"code": 19021, "msg": "sign match fail"})
     assert not notify_module._feishu_ok({"StatusCode": 19021, "StatusMessage": "sign match fail"})
+
+
+def test_feishu_card_payload_formats_items_and_links():
+    digest = make_digest(
+        items=[
+            make_digest_item(),
+            make_digest_item(title_zh="第二篇", title_en="", url="https://example.com/b"),
+        ]
+    )
+    payload = notify_module._feishu_card_payload(
+        digest, site_url="https://example.com/reads"
+    )
+    assert payload["msg_type"] == "interactive"
+    card = payload["card"]
+    assert card["header"]["title"]["content"] == "每日四篇 · 2026-12-10"
+    body = str(card["elements"])
+    assert "硬核工程与业务构建" in body
+    assert "把单体拆成两百个服务之后" in body
+    assert "https://example.com/a" in body
+    assert "第二篇" in body
+    assert "查看全部历史" in body
+    assert card["elements"][0]["text"]["tag"] == "lark_md"
