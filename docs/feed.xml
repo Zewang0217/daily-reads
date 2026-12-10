@@ -2,9 +2,41 @@
 <rss version="2.0">
   <channel>
     <title>每日四篇 · Daily Reads</title>
-    <link>/</link>
+    <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:14:48 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:28:21 +0000</lastBuildDate>
+    <item>
+      <title>Wise 架构演进：支撑全球账户的微服务拆分（Presentation: Evolving Wise Architecture to Power a Global Account）</title>
+      <link>https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</link>
+      <guid isPermaLink="true">https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>Wise 把单体拆成 900+ 微服务，靠的是先解耦领域构建块、再谈服务边界，并明确列出模块化反模式的红旗清单。演讲者强调在快速交付与架构债之间做取舍，警惕过早抽象——拆分粒度由领域边界而非团队数量决定。 阅读价值：拆分前先定领域边界与反模式清单，避免过早抽象制造分布式单体。（来源：InfoQ）</description>
+    </item>
+    <item>
+      <title>Spotify 如何用 Portal 把 Claude Code 的 token 消耗降低 90%（How Spotify Used Portal to Reduce Claude Code Tokens by 90%）</title>
+      <link>https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>Spotify 构建 Portal 作为 Claude Code 与代码库之间的中间层，把大段上下文检索收敛成按需拉取的精准片段，token 消耗下降 90%。核心取舍是把上下文组装从模型侧移到工程侧，用结构化索引换取每次调用的输入体积。 阅读价值：上下文按需检索而非全量塞入，是 Agent 成本与准确率的关键杠杆。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>工程团队正面临 Agent 归属权问题（Engineering has an agent ownership problem）</title>
+      <link>https://leaddev.com/ai/engineering-has-an-agent-ownership-problem</link>
+      <guid isPermaLink="true">https://leaddev.com/ai/engineering-has-an-agent-ownership-problem</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>59% 的组织曾两次遭遇同一类 Agent 事故，说明 Agent 上线后缺少明确的责任人与复盘闭环。文章主张像对待生产服务一样为每个 Agent 指定 owner、定义 SLO 与事故流程，而不是让它们停留在实验脚本状态。 阅读价值：给每个 Agent 指定 owner 与事故流程，避免同类故障重复发生。（来源：LeadDev）</description>
+    </item>
+    <item>
+      <title>当 Agent 开始自己查数据，亚马逊押注 DuckDB</title>
+      <link>http://www.geekpark.net/news/375231</link>
+      <guid isPermaLink="true">http://www.geekpark.net/news/375231</guid>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>AWS 在 re:Invent 上把 DuckDB 推上主舞台，主张开发者和 AI Agent 用同一套查询语言调动旗下各类数据分析服务，为 Agent 重构云基础设施。核心判断是 Agent 能否干活取决于能否从企业自有数据库取到真实答案，而非模型编造猜测。 阅读价值：让 Agent 直连结构化数据查询层，比堆模型更能解决真实业务问题。（来源：极客公园）</description>
+    </item>
   </channel>
 </rss>

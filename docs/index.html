@@ -18,17 +18,159 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">0 天 / 0 篇</p>
+        <p class="stats">1 天 / 4 篇</p>
       </div>
     </header>
 
     <main class="wrap">
-      <p class="empty">还没有生成记录。运行 <code>uv run python -m digest.main</code> 生成第一期。</p>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="搜索标题、洞察、来源…" aria-label="搜索文章">
+        <div class="chips" role="group" aria-label="按类别筛选">
+          <button class="chip is-active" data-cat="all">全部</button>
+          <button class="chip" data-cat="engineering">硬核工程与业务构建</button>
+          <button class="chip" data-cat="design">系统设计与图解复刻</button>
+          <button class="chip" data-cat="management">工程管理与团队交付</button>
+          <button class="chip" data-cat="product">产品 Taste 与 Agent 前沿</button>
+        </div>
+      </div>
+
+      <section class="day" id="2026-12-10">
+        <h2 class="day-title">
+          <time datetime="2026-12-10">2026-12-10</time>
+          <span class="weekday">周四</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity" target="_blank" rel="noopener">Wise 架构演进：支撑全球账户的微服务拆分</a>
+<span class="en">Presentation: Evolving Wise Architecture to Power a Global Account</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Wise 把单体拆成 900+ 微服务，靠的是先解耦领域构建块、再谈服务边界，并明确列出模块化反模式的红旗清单。演讲者强调在快速交付与架构债之间做取舍，警惕过早抽象——拆分粒度由领域边界而非团队数量决定。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>拆分前先定领域边界与反模式清单，避免过早抽象制造分布式单体。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">18 分钟</span>
+            <a class="read" href="https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce" target="_blank" rel="noopener">Spotify 如何用 Portal 把 Claude Code 的 token 消耗降低 90%</a>
+<span class="en">How Spotify Used Portal to Reduce Claude Code Tokens by 90%</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Spotify 构建 Portal 作为 Claude Code 与代码库之间的中间层，把大段上下文检索收敛成按需拉取的精准片段，token 消耗下降 90%。核心取舍是把上下文组装从模型侧移到工程侧，用结构化索引换取每次调用的输入体积。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>上下文按需检索而非全量塞入，是 Agent 成本与准确率的关键杠杆。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">12 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/ai/engineering-has-an-agent-ownership-problem" target="_blank" rel="noopener">工程团队正面临 Agent 归属权问题</a>
+<span class="en">Engineering has an agent ownership problem</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>59% 的组织曾两次遭遇同一类 Agent 事故，说明 Agent 上线后缺少明确的责任人与复盘闭环。文章主张像对待生产服务一样为每个 Agent 指定 owner、定义 SLO 与事故流程，而不是让它们停留在实验脚本状态。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>给每个 Agent 指定 owner 与事故流程，避免同类故障重复发生。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://leaddev.com/ai/engineering-has-an-agent-ownership-problem" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">极客公园</span>
+          </div>
+          <h3 class="card-title">
+            <a href="http://www.geekpark.net/news/375231" target="_blank" rel="noopener">当 Agent 开始自己查数据，亚马逊押注 DuckDB</a>
+          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>AWS 在 re:Invent 上把 DuckDB 推上主舞台，主张开发者和 AI Agent 用同一套查询语言调动旗下各类数据分析服务，为 Agent 重构云基础设施。核心判断是 Agent 能否干活取决于能否从企业自有数据库取到真实答案，而非模型编造猜测。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>让 Agent 直连结构化数据查询层，比堆模型更能解决真实业务问题。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">14 分钟</span>
+            <a class="read" href="http://www.geekpark.net/news/375231" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
     </main>
 
     <footer class="wrap site-footer">
       <p>每日 06:00 (Asia/Shanghai) 自动生成 · <a href="feed.xml">RSS 订阅</a> · 历史全部保留在本页</p>
-    </footer>
+<p><a href="https://zewang0217.github.io/daily-reads/">线上站点</a></p>    </footer>
 
+    <script>
+      (function () {
+        var input = document.getElementById('q');
+        if (!input) return;
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+        var days = Array.prototype.slice.call(document.querySelectorAll('.day'));
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var active = 'all';
+
+        function apply() {
+          var term = input.value.trim().toLowerCase();
+          cards.forEach(function (card) {
+            var matchesCat = active === 'all' || card.dataset.cat === active;
+            var matchesTerm = !term || card.textContent.toLowerCase().indexOf(term) !== -1;
+            card.hidden = !(matchesCat && matchesTerm);
+          });
+          days.forEach(function (day) {
+            day.hidden = day.querySelectorAll('.card:not([hidden])').length === 0;
+          });
+        }
+
+        input.addEventListener('input', apply);
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            active = chip.dataset.cat;
+            chips.forEach(function (other) {
+              other.classList.toggle('is-active', other === chip);
+            });
+            apply();
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
