@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T11:30:09+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 37,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "不只是 I/O：用 async/await 做计算调度",
+      "title_en": "Presentation: Not Just I/O: Using Async/Await for Computational Scheduling",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/presentations/async-rust-polars",
+      "published": "2026-12-11",
+      "insight": "Polars 把 CPU 密集计算和 I/O 拆成两个独立执行器，并在用户态自建调度原语，用 morsel 驱动的并行加 LIFO 任务队列提升缓存局部性。它反直觉地把 async/await 从 I/O 等待机制改造成计算调度器，换来可预测的高吞吐。",
+      "value": "启发：调度器设计要按资源类型隔离，队列顺序直接影响缓存命中率。",
+      "minutes": 18
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "数据一致性模型全谱系",
+      "title_en": "The Full Spectrum Of Data Consistency Models",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency",
+      "published": "2026-12-10",
+      "insight": "文章以「写入之后读到的应该是什么」为起点，把从强一致到最终一致的各类模型排成一条连续谱系，而不是二元对立。理解每个模型付出的延迟与协调成本，才能在系统设计时做出有依据的取舍。",
+      "value": "帮你按业务容忍度选一致性级别，避免默认强一致带来的性能浪费。",
+      "minutes": 12
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "安全风险加速时，如何应对",
+      "title_en": "Approaching security as risks accelerate.",
+      "source": "Will Larson",
+      "url": "https://lethain.com/security-strategy",
+      "published": "2026-12-06",
+      "insight": "Will Larson 指出安全发现的速率在未来几年会持续加速，因此每个工程组织需要的不是逐条救火，而是一套持续消化漏洞的常态化策略。核心是把安全从项目式响应转为组织能力建设。",
+      "value": "启发团队建立可扩展的安全响应流程，而非依赖个别英雄式修复。",
+      "minutes": 8
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "走进 Lovable：打造 130 亿美元 vibe coding 机器的工程内幕",
+      "title_en": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/lovable",
+      "published": "2026-12-10",
+      "insight": "Lovable CTO 谈到给 100 个 coding agent 同一道题时，可以丢弃所有编译失败的答案，但全部通过时如何评判才是真问题。这揭示了 agent 产品里验证与择优机制比生成本身更关键。",
+      "value": "启发：Agent 产品要设计可自动验证的判据，而非只优化生成质量。",
+      "minutes": 20
+    }
+  ]
+}

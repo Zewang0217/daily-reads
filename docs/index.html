@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">1 天 / 4 篇</p>
+        <p class="stats">2 天 / 8 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-11">
+        <h2 class="day-title">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <span class="weekday">周五</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/presentations/async-rust-polars" target="_blank" rel="noopener">不只是 I/O：用 async/await 做计算调度</a>
+<span class="en">Presentation: Not Just I/O: Using Async/Await for Computational Scheduling</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Polars 把 CPU 密集计算和 I/O 拆成两个独立执行器，并在用户态自建调度原语，用 morsel 驱动的并行加 LIFO 任务队列提升缓存局部性。它反直觉地把 async/await 从 I/O 等待机制改造成计算调度器，换来可预测的高吞吐。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>启发：调度器设计要按资源类型隔离，队列顺序直接影响缓存命中率。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">18 分钟</span>
+            <a class="read" href="https://www.infoq.com/presentations/async-rust-polars" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency" target="_blank" rel="noopener">数据一致性模型全谱系</a>
+<span class="en">The Full Spectrum Of Data Consistency Models</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章以「写入之后读到的应该是什么」为起点，把从强一致到最终一致的各类模型排成一条连续谱系，而不是二元对立。理解每个模型付出的延迟与协调成本，才能在系统设计时做出有依据的取舍。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>帮你按业务容忍度选一致性级别，避免默认强一致带来的性能浪费。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">12 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">Will Larson</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://lethain.com/security-strategy" target="_blank" rel="noopener">安全风险加速时，如何应对</a>
+<span class="en">Approaching security as risks accelerate.</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Will Larson 指出安全发现的速率在未来几年会持续加速，因此每个工程组织需要的不是逐条救火，而是一套持续消化漏洞的常态化策略。核心是把安全从项目式响应转为组织能力建设。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>启发团队建立可扩展的安全响应流程，而非依赖个别英雄式修复。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://lethain.com/security-strategy" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Latent Space</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://latent.space/p/lovable" target="_blank" rel="noopener">走进 Lovable：打造 130 亿美元 vibe coding 机器的工程内幕</a>
+<span class="en">Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Lovable CTO 谈到给 100 个 coding agent 同一道题时，可以丢弃所有编译失败的答案，但全部通过时如何评判才是真问题。这揭示了 agent 产品里验证与择优机制比生成本身更关键。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>启发：Agent 产品要设计可自动验证的判据，而非只优化生成质量。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">20 分钟</span>
+            <a class="read" href="https://latent.space/p/lovable" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-10">
         <h2 class="day-title">
           <time datetime="2026-12-10">2026-12-10</time>

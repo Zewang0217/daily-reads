@@ -5,7 +5,39 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:28:21 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 11:30:09 +0000</lastBuildDate>
+    <item>
+      <title>不只是 I/O：用 async/await 做计算调度（Presentation: Not Just I/O: Using Async/Await for Computational Scheduling）</title>
+      <link>https://www.infoq.com/presentations/async-rust-polars</link>
+      <guid isPermaLink="true">https://www.infoq.com/presentations/async-rust-polars</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>Polars 把 CPU 密集计算和 I/O 拆成两个独立执行器，并在用户态自建调度原语，用 morsel 驱动的并行加 LIFO 任务队列提升缓存局部性。它反直觉地把 async/await 从 I/O 等待机制改造成计算调度器，换来可预测的高吞吐。 阅读价值：启发：调度器设计要按资源类型隔离，队列顺序直接影响缓存命中率。（来源：InfoQ）</description>
+    </item>
+    <item>
+      <title>数据一致性模型全谱系（The Full Spectrum Of Data Consistency Models）</title>
+      <link>https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>文章以「写入之后读到的应该是什么」为起点，把从强一致到最终一致的各类模型排成一条连续谱系，而不是二元对立。理解每个模型付出的延迟与协调成本，才能在系统设计时做出有依据的取舍。 阅读价值：帮你按业务容忍度选一致性级别，避免默认强一致带来的性能浪费。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>安全风险加速时，如何应对（Approaching security as risks accelerate.）</title>
+      <link>https://lethain.com/security-strategy</link>
+      <guid isPermaLink="true">https://lethain.com/security-strategy</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>Will Larson 指出安全发现的速率在未来几年会持续加速，因此每个工程组织需要的不是逐条救火，而是一套持续消化漏洞的常态化策略。核心是把安全从项目式响应转为组织能力建设。 阅读价值：启发团队建立可扩展的安全响应流程，而非依赖个别英雄式修复。（来源：Will Larson）</description>
+    </item>
+    <item>
+      <title>走进 Lovable：打造 130 亿美元 vibe coding 机器的工程内幕（Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special）</title>
+      <link>https://latent.space/p/lovable</link>
+      <guid isPermaLink="true">https://latent.space/p/lovable</guid>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>Lovable CTO 谈到给 100 个 coding agent 同一道题时，可以丢弃所有编译失败的答案，但全部通过时如何评判才是真问题。这揭示了 agent 产品里验证与择优机制比生成本身更关键。 阅读价值：启发：Agent 产品要设计可自动验证的判据，而非只优化生成质量。（来源：Latent Space）</description>
+    </item>
     <item>
       <title>Wise 架构演进：支撑全球账户的微服务拆分（Presentation: Evolving Wise Architecture to Power a Global Account）</title>
       <link>https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</link>
