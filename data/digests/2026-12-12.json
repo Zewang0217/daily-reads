@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T11:46:40+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 36,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "Canva 为队列 Worker 引入自适应背压以限制依赖过载",
+      "title_en": "Canva Adds Adaptive Backpressure to Queue Workers to Limit Dependency Overload",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/canva-worker-backpressure",
+      "published": "2026-12-11",
+      "insight": "Canva 把 Worker 并发度与处理失败率挂钩，在共享队列库内自适应调节，无需外部协调器即可对不健康的下游依赖减压。32.5 小时持续过载中完成 6330 万条消息、180 万次处理失败，仅 22 条进入死信队列。",
+      "value": "用失败率驱动并发收缩，是保护下游依赖最轻量的自愈手段。",
+      "minutes": 8
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "拆解领域驱动设计（DDD）",
+      "title_en": "Domain-Driven Design (DDD) Demystified",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/domain-driven-design-ddd-demystified-182",
+      "published": "2026-12-11",
+      "insight": "文章把限界上下文、聚合与统一语言串成一条落地链路，强调聚合边界决定事务一致性与并发冲突的范围，而非先画图再套概念。统一语言被当作团队与代码共享的契约，边界划分直接对应后续服务拆分粒度。",
+      "value": "先定聚合边界再谈微服务拆分，可避免事务跨界的隐性耦合。",
+      "minutes": 12
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "AI 编程工具打断了工程师的职业阶梯",
+      "title_en": "AI coding tools broke the engineering career ladder",
+      "source": "LeadDev",
+      "url": "https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder",
+      "published": "2026-12-08",
+      "insight": "文章指出初级工程师原本靠承接低风险琐碎任务积累判断力，而 AI 恰好吞掉了这层任务，导致从初级到资深的成长路径断裂。核心取舍在于：团队若只追求短期交付效率，就会透支未来资深工程师的供给。",
+      "value": "需刻意保留低风险任务给新人练手，否则资深人才断层。",
+      "minutes": 9
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "我曾讨厌 GPT-6.2，GPT-6.3 Astra 改变了我的看法",
+      "title_en": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
+      "source": "Lenny's Newsletter",
+      "url": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed",
+      "published": "2026-12-11",
+      "insight": "作者用 Codex 持久模式让约 70 个子 Agent 通宵删掉近 25 万行代码，并全程用代码生成 Blender 动画，验证了长时任务编排而非单轮对话才是能力跃迁点。结论是产品价值来自可托付的持续执行，而非模型跑分。",
+      "value": "Agent 产品应围绕长时任务编排与可审计执行设计交互。",
+      "minutes": 15
+    }
+  ]
+}
