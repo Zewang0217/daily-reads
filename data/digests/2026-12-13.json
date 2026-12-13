@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T09:31:44+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 35,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "Netflix 模型服务中的推理：从经典机器学习到 LLM",
+      "title_en": "Inference in Netflix's Model Serving: From Classical ML to LLMs",
+      "source": "Netflix Tech Blog",
+      "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+      "published": "2026-12-11",
+      "insight": "Netflix 把推理从与模型服务工作流同 JVM 的进程内函数调用，演进为基于 Triton 与 Open Inference Protocol 的统一服务，用协议层解耦模型运行时与业务调用方。代价是多一跳网络与运维复杂度，换来跨框架、跨模型类型的统一部署与扩缩容。",
+      "value": "推理层尽早抽象为独立服务与标准协议，避免模型迭代绑定业务代码。",
+      "minutes": 12
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "大规模 LLM 推理是如何工作的",
+      "title_en": "How LLM Inference Works at Scale",
+      "source": "System Design Newsletter",
+      "url": "https://newsletter.systemdesign.one/p/how-llm-inference-works-at-scale",
+      "published": "2026-12-08",
+      "insight": "文章从 prefill 与 decode 两阶段的算力特性差异切入，解释 KV Cache、连续批处理与显存带宽瓶颈如何共同决定吞吐与延迟的取舍。理解这些约束，才能判断何时该用批处理换吞吐、何时该为延迟牺牲利用率。",
+      "value": "掌握推理两阶段与 KV Cache 约束，才能正确设计容量与延迟预算。",
+      "minutes": 14
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "那些没有改变的事",
+      "title_en": "Everything that hasn't changed",
+      "source": "Will Larson",
+      "url": "https://lethain.com/everything-that-hasnt-changed",
+      "published": "2026-12-12",
+      "insight": "Will Larson 指出尽管 LLM 让写代码的体感剧变，但软件交付的底层约束——理解问题、协调多人、维护长期系统——几乎没变，变的只是实现环节的成本。因此团队投入应更多放在问题定义与系统可维护性上，而非追逐工具本身。",
+      "value": "把管理注意力放在未变的协作与维护成本上，而非工具新鲜感。",
+      "minutes": 8
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "Metaview 如何在全公司实现 90% 的 AI 采用率",
+      "title_en": "How Metaview hit 90% AI adoption company-wide",
+      "source": "Lenny's Newsletter",
+      "url": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "published": "2026-12-09",
+      "insight": "Nick Mayhew 复盘了从不足 20% 到一年内 90% 采用率的具体路径：统一的 Claude Code 配置、MCP 连接器与 Slack 内 Agent，把 AI 嵌入既有工作流而非新增入口。关键取舍是标准化工具链以降低个体配置成本，用共享上下文换取采用率。",
+      "value": "把 Agent 嵌入现有工作流并统一配置，比推广新工具更能提升采用率。",
+      "minutes": 15
+    }
+  ]
+}
