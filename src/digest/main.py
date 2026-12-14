@@ -76,6 +76,10 @@ def main(argv: list[str] | None = None) -> int:
         datefmt="%H:%M:%S",
     )
 
+    # HTTP client request logs include complete URLs, including webhook and bot tokens.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
+
     settings = load_settings(find_root(args.root))
     now = datetime.now(settings.tz)
     day = Date.fromisoformat(args.date) if args.date else now.date()

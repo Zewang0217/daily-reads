@@ -4,6 +4,8 @@ import base64
 import hashlib
 import hmac
 
+import httpx
+
 from digest import notify as notify_module
 from digest.notify import build_message
 from support import make_digest, make_digest_item
@@ -92,3 +94,33 @@ def test_feishu_card_payload_formats_items_and_links():
     assert "第二篇" in body
     assert "查看全部历史" in body
     assert card["elements"][0]["text"]["tag"] == "lark_md"
+
+
+def test_notification_http_failure_does_not_log_webhook_url(monkeypatch, caplog):
+    secret = "sensitive-token-for-testing"
+    url = f"https://example.invalid/hook/{secret}"
+
+    def handler(request):
+        assert request.url.path.endswith(secret)
+        return httpx.Response(403, request=request)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    monkeypatch.setattr(notify_module.httpx, "Client", lambda **kwargs: client)
+    assert not notify_module._post(url, {}, provider="generic")
+    assert "generic notification failed: HTTP 403" in caplog.text
+    assert secret not in caplog.text
+
+
+def test_feishu_rejection_does_not_log_response_message(monkeypatch, caplog):
+    secret = "sensitive-provider-response"
+
+    def handler(request):
+        return httpx.Response(200, json={"code": 19021, "msg": secret}, request=request)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    monkeypatch.setattr(notify_module.httpx, "Client", lambda **kwargs: client)
+    assert not notify_module._post(
+        "https://example.invalid/hook", {}, provider="feishu", check_code=True
+    )
+    assert "feishu rejected message: code=19021" in caplog.text
+    assert secret not in caplog.text

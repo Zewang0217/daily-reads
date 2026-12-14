@@ -90,7 +90,14 @@ def _feishu_ok(data: dict) -> bool:
     return code in (0, None)
 
 
-def _post(url: str, payload: dict, timeout: float = 15.0, check_code: bool = False) -> bool:
+def _post(
+    url: str,
+    payload: dict,
+    *,
+    provider: str,
+    timeout: float = 15.0,
+    check_code: bool = False,
+) -> bool:
     try:
         with httpx.Client(timeout=timeout, trust_env=True) as client:
             response = client.post(url, json=payload)
@@ -98,15 +105,20 @@ def _post(url: str, payload: dict, timeout: float = 15.0, check_code: bool = Fal
             if check_code:
                 data = response.json()
                 if not _feishu_ok(data):
+                    code = data.get("code", data.get("StatusCode"))
                     log.warning(
-                        "feishu rejected message: code=%s msg=%s",
-                        data.get("code", data.get("StatusCode")),
-                        data.get("msg", data.get("StatusMessage", "")),
+                        "%s rejected message: code=%s",
+                        provider,
+                        code if isinstance(code, int) else "unknown",
                     )
                     return False
         return True
+    except httpx.HTTPStatusError as exc:
+        log.warning("%s notification failed: HTTP %d", provider, exc.response.status_code)
+        return False
     except Exception as exc:  # noqa: BLE001 - notification must not break publishing
-        log.warning("notification failed: %s", exc)
+        # The URL in an exception can contain a webhook or bot token.
+        log.warning("%s notification failed: %s", provider, type(exc).__name__)
         return False
 
 
@@ -136,7 +148,9 @@ def notify(digest: dict[str, Any], markdown: str, site_url: str = "") -> bool:
         if not url:
             log.warning("FEISHU_WEBHOOK is not set")
             return False
-        return _post(url, _feishu_card_payload(digest, site_url), check_code=True)
+        return _post(
+            url, _feishu_card_payload(digest, site_url), provider="feishu", check_code=True
+        )
 
     if kind == "telegram":
         token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -148,6 +162,7 @@ def notify(digest: dict[str, Any], markdown: str, site_url: str = "") -> bool:
         return _post(
             f"https://api.telegram.org/bot{token}/sendMessage",
             {"chat_id": chat_id, "text": html, "parse_mode": "HTML"},
+            provider="telegram",
         )
 
     if kind == "generic":
@@ -164,7 +179,7 @@ def notify(digest: dict[str, Any], markdown: str, site_url: str = "") -> bool:
                 for item in digest["items"]
             ],
         }
-        return _post(url, payload)
+        return _post(url, payload, provider="generic")
 
-    log.warning("unknown NOTIFY_TYPE: %s", kind)
+    log.warning("unknown NOTIFY_TYPE; skipping notification")
     return False
