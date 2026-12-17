@@ -59,6 +59,7 @@ def test_build_site_lists_every_digest_and_escapes_html(tmp_path):
             ],
         ),
     ]
+    digests[1].pop("generated_at", None)
     build_site(digests, settings, tmp_path, site_url="https://example.com/reads")
 
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
