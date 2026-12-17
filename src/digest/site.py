@@ -72,7 +72,10 @@ def _feed_items(days: list[dict[str, Any]]) -> list[dict[str, Any]]:
             try:
                 generated = datetime.fromisoformat(generated_at)
                 if generated.tzinfo is not None:
-                    stamp = generated.astimezone(BEIJING)
+                    local = generated.astimezone(BEIJING)
+                    # A backfilled issue still belongs to its original edition date.
+                    if local.date() == stamp.date():
+                        stamp = local
             except (TypeError, ValueError):
                 pass
         for item in day["items"]:
