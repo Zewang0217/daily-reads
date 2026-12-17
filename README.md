@@ -13,7 +13,7 @@
 | 结构化数据 | `data/digests/YYYY-MM-DD.json` | 站点数据源、可二次加工 |
 | 静态站点 | `docs/index.html` | 全部历史、搜索、按类别筛选 |
 | RSS | `docs/feed.xml` | 丢进任意阅读器 |
-| 聊天推送 | Feishu / Telegram / 通用 Webhook | 每天早上自动送达 |
+| 聊天推送 | Feishu / Telegram / 通用 Webhook | 生成后自动推送 |
 | 去重状态 | `data/seen.json` | 已推荐过的文章不再出现 |
 
 站点示例（本地生成后打开 `docs/index.html`）：按日期倒序，卡片含中文译名、英文原标题、核心洞察、阅读价值、预计耗时和原文链接。
