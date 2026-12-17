@@ -10,6 +10,7 @@ from datetime import date as Date
 from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -20,6 +21,7 @@ log = logging.getLogger(__name__)
 WEEKDAYS = "一二三四五六日"
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 FEED_ITEM_LIMIT = 60
+BEIJING = ZoneInfo("Asia/Shanghai")
 
 
 def load_digests(digest_dir: Path) -> list[dict[str, Any]]:
@@ -55,6 +57,7 @@ def _decorate(digests: list[dict[str, Any]]) -> list[dict[str, Any]]:
             {
                 "date": digest["date"],
                 "weekday": f"周{WEEKDAYS[parsed.weekday()]}",
+                "generated_at": digest.get("generated_at"),
                 "items": digest["items"],
             }
         )
@@ -64,12 +67,14 @@ def _decorate(digests: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def _feed_items(days: list[dict[str, Any]]) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     for day in days:
-        try:
-            stamp = datetime.fromisoformat(day["date"]).replace(
-                hour=6, tzinfo=datetime.now().astimezone().tzinfo
-            )
-        except ValueError:
-            stamp = datetime.now(UTC)
+        stamp = datetime.fromisoformat(day["date"]).replace(hour=14, tzinfo=BEIJING)
+        if generated_at := day.get("generated_at"):
+            try:
+                generated = datetime.fromisoformat(generated_at)
+                if generated.tzinfo is not None:
+                    stamp = generated.astimezone(BEIJING)
+            except (TypeError, ValueError):
+                pass
         for item in day["items"]:
             items.append({**item, "pub_date": format_datetime(stamp)})
     return items[:FEED_ITEM_LIMIT]

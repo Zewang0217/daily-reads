@@ -2,8 +2,8 @@ name: daily-digest
 
 on:
   schedule:
-    # 22:00 UTC = 次日 06:00 Asia/Shanghai
-    - cron: "0 22 * * *"
+    # 06:00 UTC = 14:00 Asia/Shanghai
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:

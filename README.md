@@ -75,7 +75,7 @@ uv run python -m digest.main --render-only
 
 ## 自动化
 
-`.github/workflows/daily.yml`：每天 `22:00 UTC`（北京时间 06:00）触发，也支持手动 `workflow_dispatch`。
+`.github/workflows/daily.yml`：每天 `06:00 UTC`（北京时间 14:00）计划触发，也支持手动 `workflow_dispatch`。
 
 流程：抓取 → DeepSeek 选题 → 写 `digests/` + `data/` → 重建 `docs/` → 提交（Pages 自动重建）→ 推送聊天。
 

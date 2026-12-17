@@ -47,7 +47,7 @@ def test_parse_feed_drops_entries_without_http_link():
 def test_build_site_lists_every_digest_and_escapes_html(tmp_path):
     settings = make_settings()
     digests = [
-        make_digest("2026-12-10"),
+        {**make_digest("2026-12-10"), "generated_at": "2026-12-10T07:13:00+00:00"},
         make_digest(
             "2026-12-09",
             [
@@ -67,6 +67,7 @@ def test_build_site_lists_every_digest_and_escapes_html(tmp_path):
     assert "昨天的文章 &lt;script&gt;alert(1)&lt;/script&gt;" in html
     assert "<script>alert(1)</script>" not in html
     assert "硬核工程与业务构建" in html
+    assert "每日北京时间 14:00 计划生成" in html
     assert "2026-12-10" in html
     assert (tmp_path / "assets" / "style.css").exists()
     assert (tmp_path / ".nojekyll").exists()
@@ -76,6 +77,8 @@ def test_build_site_lists_every_digest_and_escapes_html(tmp_path):
     assert len(items) == 2
     assert items[0].findtext("link") == "https://example.com/a"
     assert items[0].findtext("category") == "硬核工程与业务构建"
+    assert items[0].findtext("pubDate") == "Thu, 10 Dec 2026 15:13:00 +0800"
+    assert items[1].findtext("pubDate") == "Wed, 09 Dec 2026 14:00:00 +0800"
 
 
 def test_build_site_empty_state(tmp_path):
