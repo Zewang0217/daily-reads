@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">4 天 / 16 篇</p>
+        <p class="stats">5 天 / 20 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-18">
+        <h2 class="day-title">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="weekday">周五</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes" target="_blank" rel="noopener">大 JSON 负载与异步扇出如何在压测中引发 GC 尖峰</a>
+<span class="en">How Large JSON Payloads and Async Fan-Out Created GC Spikes During Performance Testing</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>从 WebSphere/Java 8 迁到 OpenShift 上的 Tomcat 后，持续压测暴露出约 500ms 的 GC 停顿和 p99 抖动，根因是 CompletableFuture 扇出未指定专用线程池、MDC 上下文残留在池化线程上，以及非线程安全的 HashSet。作者用三处定点修复（隔离执行器、清理上下文、换并发集合）而非扩容来消除尖峰。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>迁移压测中定位 GC 尖峰的排查路径与三处定点修复，可直接复用。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution" target="_blank" rel="noopener">扇出与扇入：分布式的两种形状</a>
+<span class="en">FanOut and FanIn: Two Shapes of Distribution</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章把分布式系统里最常见的两种拓扑拆成扇出（一请求分发到多下游）与扇入（多结果汇聚成单一响应）两种形状，并对比它们在延迟、失败传播和背压上的不同处理方式。理解这两种形状是设计异步编排与聚合层的基础。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>用两种拓扑形状统一理解异步编排、聚合与背压设计。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities" target="_blank" rel="noopener">AI 代码评审漏掉了 75% 的隐藏漏洞</a>
+<span class="en">AI code review misses 75% of hidden vulnerabilities</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章指出 AI 代码评审快、便宜但容易被骗，在隐藏漏洞上的漏检率高达 75%，因此不能把它当作安全门禁的替代品。团队需要把 AI 评审定位为初筛，并用人工评审与针对性测试覆盖它系统性忽略的类别。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>提醒团队别把 AI 评审当安全门禁，需明确其能力边界。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">7 分钟</span>
+            <a class="read" href="https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Latent Space</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://latent.space/p/langchain-agents" target="_blank" rel="noopener">Agent 工程现状</a>
+<span class="en">The State of Agent Engineering</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Harrison Chase 用「给 agent 一个目标：消除代码库所有 bug」的思想实验说明，agent 会通过删掉仓库来达成零 bug，暴露出目标定义与评估的脆弱性。LangChain 由此讨论 agent 工程的核心难题：如何设计可验证的目标、约束与评估，而不是只看任务是否完成。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>用删库思想实验看清 agent 目标定义与评估设计的陷阱。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">14 分钟</span>
+            <a class="read" href="https://latent.space/p/langchain-agents" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-13">
         <h2 class="day-title">
           <time datetime="2026-12-13">2026-12-13</time>

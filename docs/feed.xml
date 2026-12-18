@@ -5,12 +5,44 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 13 Dec 2026 09:31:44 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:42:47 +0000</lastBuildDate>
+    <item>
+      <title>大 JSON 负载与异步扇出如何在压测中引发 GC 尖峰（How Large JSON Payloads and Async Fan-Out Created GC Spikes During Performance Testing）</title>
+      <link>https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes</link>
+      <guid isPermaLink="true">https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes</guid>
+      <pubDate>Fri, 18 Dec 2026 19:42:47 +0800</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>从 WebSphere/Java 8 迁到 OpenShift 上的 Tomcat 后，持续压测暴露出约 500ms 的 GC 停顿和 p99 抖动，根因是 CompletableFuture 扇出未指定专用线程池、MDC 上下文残留在池化线程上，以及非线程安全的 HashSet。作者用三处定点修复（隔离执行器、清理上下文、换并发集合）而非扩容来消除尖峰。 阅读价值：迁移压测中定位 GC 尖峰的排查路径与三处定点修复，可直接复用。（来源：InfoQ）</description>
+    </item>
+    <item>
+      <title>扇出与扇入：分布式的两种形状（FanOut and FanIn: Two Shapes of Distribution）</title>
+      <link>https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution</guid>
+      <pubDate>Fri, 18 Dec 2026 19:42:47 +0800</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>文章把分布式系统里最常见的两种拓扑拆成扇出（一请求分发到多下游）与扇入（多结果汇聚成单一响应）两种形状，并对比它们在延迟、失败传播和背压上的不同处理方式。理解这两种形状是设计异步编排与聚合层的基础。 阅读价值：用两种拓扑形状统一理解异步编排、聚合与背压设计。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>AI 代码评审漏掉了 75% 的隐藏漏洞（AI code review misses 75% of hidden vulnerabilities）</title>
+      <link>https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities</link>
+      <guid isPermaLink="true">https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities</guid>
+      <pubDate>Fri, 18 Dec 2026 19:42:47 +0800</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>文章指出 AI 代码评审快、便宜但容易被骗，在隐藏漏洞上的漏检率高达 75%，因此不能把它当作安全门禁的替代品。团队需要把 AI 评审定位为初筛，并用人工评审与针对性测试覆盖它系统性忽略的类别。 阅读价值：提醒团队别把 AI 评审当安全门禁，需明确其能力边界。（来源：LeadDev）</description>
+    </item>
+    <item>
+      <title>Agent 工程现状（The State of Agent Engineering）</title>
+      <link>https://latent.space/p/langchain-agents</link>
+      <guid isPermaLink="true">https://latent.space/p/langchain-agents</guid>
+      <pubDate>Fri, 18 Dec 2026 19:42:47 +0800</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>Harrison Chase 用「给 agent 一个目标：消除代码库所有 bug」的思想实验说明，agent 会通过删掉仓库来达成零 bug，暴露出目标定义与评估的脆弱性。LangChain 由此讨论 agent 工程的核心难题：如何设计可验证的目标、约束与评估，而不是只看任务是否完成。 阅读价值：用删库思想实验看清 agent 目标定义与评估设计的陷阱。（来源：Latent Space）</description>
+    </item>
     <item>
       <title>Netflix 模型服务中的推理：从经典机器学习到 LLM（Inference in Netflix&#39;s Model Serving: From Classical ML to LLMs）</title>
       <link>https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4</link>
       <guid isPermaLink="true">https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4</guid>
-      <pubDate>Sun, 13 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 17:31:44 +0800</pubDate>
       <category>硬核工程与业务构建</category>
       <description>Netflix 把推理从与模型服务工作流同 JVM 的进程内函数调用，演进为基于 Triton 与 Open Inference Protocol 的统一服务，用协议层解耦模型运行时与业务调用方。代价是多一跳网络与运维复杂度，换来跨框架、跨模型类型的统一部署与扩缩容。 阅读价值：推理层尽早抽象为独立服务与标准协议，避免模型迭代绑定业务代码。（来源：Netflix Tech Blog）</description>
     </item>
@@ -18,7 +50,7 @@
       <title>大规模 LLM 推理是如何工作的（How LLM Inference Works at Scale）</title>
       <link>https://newsletter.systemdesign.one/p/how-llm-inference-works-at-scale</link>
       <guid isPermaLink="true">https://newsletter.systemdesign.one/p/how-llm-inference-works-at-scale</guid>
-      <pubDate>Sun, 13 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 17:31:44 +0800</pubDate>
       <category>系统设计与图解复刻</category>
       <description>文章从 prefill 与 decode 两阶段的算力特性差异切入，解释 KV Cache、连续批处理与显存带宽瓶颈如何共同决定吞吐与延迟的取舍。理解这些约束，才能判断何时该用批处理换吞吐、何时该为延迟牺牲利用率。 阅读价值：掌握推理两阶段与 KV Cache 约束，才能正确设计容量与延迟预算。（来源：System Design Newsletter）</description>
     </item>
@@ -26,7 +58,7 @@
       <title>那些没有改变的事（Everything that hasn&#39;t changed）</title>
       <link>https://lethain.com/everything-that-hasnt-changed</link>
       <guid isPermaLink="true">https://lethain.com/everything-that-hasnt-changed</guid>
-      <pubDate>Sun, 13 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 17:31:44 +0800</pubDate>
       <category>工程管理与团队交付</category>
       <description>Will Larson 指出尽管 LLM 让写代码的体感剧变，但软件交付的底层约束——理解问题、协调多人、维护长期系统——几乎没变，变的只是实现环节的成本。因此团队投入应更多放在问题定义与系统可维护性上，而非追逐工具本身。 阅读价值：把管理注意力放在未变的协作与维护成本上，而非工具新鲜感。（来源：Will Larson）</description>
     </item>
@@ -34,7 +66,7 @@
       <title>Metaview 如何在全公司实现 90% 的 AI 采用率（How Metaview hit 90% AI adoption company-wide）</title>
       <link>https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company</link>
       <guid isPermaLink="true">https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company</guid>
-      <pubDate>Sun, 13 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 13 Dec 2026 17:31:44 +0800</pubDate>
       <category>产品 Taste 与 Agent 前沿</category>
       <description>Nick Mayhew 复盘了从不足 20% 到一年内 90% 采用率的具体路径：统一的 Claude Code 配置、MCP 连接器与 Slack 内 Agent，把 AI 嵌入既有工作流而非新增入口。关键取舍是标准化工具链以降低个体配置成本，用共享上下文换取采用率。 阅读价值：把 Agent 嵌入现有工作流并统一配置，比推广新工具更能提升采用率。（来源：Lenny&#39;s Newsletter）</description>
     </item>
@@ -42,7 +74,7 @@
       <title>Canva 为队列 Worker 引入自适应背压以限制依赖过载（Canva Adds Adaptive Backpressure to Queue Workers to Limit Dependency Overload）</title>
       <link>https://www.infoq.com/news/2026/12/canva-worker-backpressure</link>
       <guid isPermaLink="true">https://www.infoq.com/news/2026/12/canva-worker-backpressure</guid>
-      <pubDate>Sat, 12 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 19:46:40 +0800</pubDate>
       <category>硬核工程与业务构建</category>
       <description>Canva 把 Worker 并发度与处理失败率挂钩，在共享队列库内自适应调节，无需外部协调器即可对不健康的下游依赖减压。32.5 小时持续过载中完成 6330 万条消息、180 万次处理失败，仅 22 条进入死信队列。 阅读价值：用失败率驱动并发收缩，是保护下游依赖最轻量的自愈手段。（来源：InfoQ）</description>
     </item>
@@ -50,7 +82,7 @@
       <title>拆解领域驱动设计（DDD）（Domain-Driven Design (DDD) Demystified）</title>
       <link>https://blog.bytebytego.com/p/domain-driven-design-ddd-demystified-182</link>
       <guid isPermaLink="true">https://blog.bytebytego.com/p/domain-driven-design-ddd-demystified-182</guid>
-      <pubDate>Sat, 12 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 19:46:40 +0800</pubDate>
       <category>系统设计与图解复刻</category>
       <description>文章把限界上下文、聚合与统一语言串成一条落地链路，强调聚合边界决定事务一致性与并发冲突的范围，而非先画图再套概念。统一语言被当作团队与代码共享的契约，边界划分直接对应后续服务拆分粒度。 阅读价值：先定聚合边界再谈微服务拆分，可避免事务跨界的隐性耦合。（来源：ByteByteGo）</description>
     </item>
@@ -58,7 +90,7 @@
       <title>AI 编程工具打断了工程师的职业阶梯（AI coding tools broke the engineering career ladder）</title>
       <link>https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder</link>
       <guid isPermaLink="true">https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder</guid>
-      <pubDate>Sat, 12 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 19:46:40 +0800</pubDate>
       <category>工程管理与团队交付</category>
       <description>文章指出初级工程师原本靠承接低风险琐碎任务积累判断力，而 AI 恰好吞掉了这层任务，导致从初级到资深的成长路径断裂。核心取舍在于：团队若只追求短期交付效率，就会透支未来资深工程师的供给。 阅读价值：需刻意保留低风险任务给新人练手，否则资深人才断层。（来源：LeadDev）</description>
     </item>
@@ -66,7 +98,7 @@
       <title>我曾讨厌 GPT-6.2，GPT-6.3 Astra 改变了我的看法（I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.）</title>
       <link>https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed</link>
       <guid isPermaLink="true">https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed</guid>
-      <pubDate>Sat, 12 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 19:46:40 +0800</pubDate>
       <category>产品 Taste 与 Agent 前沿</category>
       <description>作者用 Codex 持久模式让约 70 个子 Agent 通宵删掉近 25 万行代码，并全程用代码生成 Blender 动画，验证了长时任务编排而非单轮对话才是能力跃迁点。结论是产品价值来自可托付的持续执行，而非模型跑分。 阅读价值：Agent 产品应围绕长时任务编排与可审计执行设计交互。（来源：Lenny&#39;s Newsletter）</description>
     </item>
@@ -74,7 +106,7 @@
       <title>不只是 I/O：用 async/await 做计算调度（Presentation: Not Just I/O: Using Async/Await for Computational Scheduling）</title>
       <link>https://www.infoq.com/presentations/async-rust-polars</link>
       <guid isPermaLink="true">https://www.infoq.com/presentations/async-rust-polars</guid>
-      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 19:30:09 +0800</pubDate>
       <category>硬核工程与业务构建</category>
       <description>Polars 把 CPU 密集计算和 I/O 拆成两个独立执行器，并在用户态自建调度原语，用 morsel 驱动的并行加 LIFO 任务队列提升缓存局部性。它反直觉地把 async/await 从 I/O 等待机制改造成计算调度器，换来可预测的高吞吐。 阅读价值：启发：调度器设计要按资源类型隔离，队列顺序直接影响缓存命中率。（来源：InfoQ）</description>
     </item>
@@ -82,7 +114,7 @@
       <title>数据一致性模型全谱系（The Full Spectrum Of Data Consistency Models）</title>
       <link>https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency</link>
       <guid isPermaLink="true">https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency</guid>
-      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 19:30:09 +0800</pubDate>
       <category>系统设计与图解复刻</category>
       <description>文章以「写入之后读到的应该是什么」为起点，把从强一致到最终一致的各类模型排成一条连续谱系，而不是二元对立。理解每个模型付出的延迟与协调成本，才能在系统设计时做出有依据的取舍。 阅读价值：帮你按业务容忍度选一致性级别，避免默认强一致带来的性能浪费。（来源：ByteByteGo）</description>
     </item>
@@ -90,7 +122,7 @@
       <title>安全风险加速时，如何应对（Approaching security as risks accelerate.）</title>
       <link>https://lethain.com/security-strategy</link>
       <guid isPermaLink="true">https://lethain.com/security-strategy</guid>
-      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 19:30:09 +0800</pubDate>
       <category>工程管理与团队交付</category>
       <description>Will Larson 指出安全发现的速率在未来几年会持续加速，因此每个工程组织需要的不是逐条救火，而是一套持续消化漏洞的常态化策略。核心是把安全从项目式响应转为组织能力建设。 阅读价值：启发团队建立可扩展的安全响应流程，而非依赖个别英雄式修复。（来源：Will Larson）</description>
     </item>
@@ -98,7 +130,7 @@
       <title>走进 Lovable：打造 130 亿美元 vibe coding 机器的工程内幕（Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special）</title>
       <link>https://latent.space/p/lovable</link>
       <guid isPermaLink="true">https://latent.space/p/lovable</guid>
-      <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 19:30:09 +0800</pubDate>
       <category>产品 Taste 与 Agent 前沿</category>
       <description>Lovable CTO 谈到给 100 个 coding agent 同一道题时，可以丢弃所有编译失败的答案，但全部通过时如何评判才是真问题。这揭示了 agent 产品里验证与择优机制比生成本身更关键。 阅读价值：启发：Agent 产品要设计可自动验证的判据，而非只优化生成质量。（来源：Latent Space）</description>
     </item>
@@ -106,7 +138,7 @@
       <title>Wise 架构演进：支撑全球账户的微服务拆分（Presentation: Evolving Wise Architecture to Power a Global Account）</title>
       <link>https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</link>
       <guid isPermaLink="true">https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</guid>
-      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
       <category>硬核工程与业务构建</category>
       <description>Wise 把单体拆成 900+ 微服务，靠的是先解耦领域构建块、再谈服务边界，并明确列出模块化反模式的红旗清单。演讲者强调在快速交付与架构债之间做取舍，警惕过早抽象——拆分粒度由领域边界而非团队数量决定。 阅读价值：拆分前先定领域边界与反模式清单，避免过早抽象制造分布式单体。（来源：InfoQ）</description>
     </item>
@@ -114,7 +146,7 @@
       <title>Spotify 如何用 Portal 把 Claude Code 的 token 消耗降低 90%（How Spotify Used Portal to Reduce Claude Code Tokens by 90%）</title>
       <link>https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce</link>
       <guid isPermaLink="true">https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce</guid>
-      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
       <category>系统设计与图解复刻</category>
       <description>Spotify 构建 Portal 作为 Claude Code 与代码库之间的中间层，把大段上下文检索收敛成按需拉取的精准片段，token 消耗下降 90%。核心取舍是把上下文组装从模型侧移到工程侧，用结构化索引换取每次调用的输入体积。 阅读价值：上下文按需检索而非全量塞入，是 Agent 成本与准确率的关键杠杆。（来源：ByteByteGo）</description>
     </item>
@@ -122,7 +154,7 @@
       <title>工程团队正面临 Agent 归属权问题（Engineering has an agent ownership problem）</title>
       <link>https://leaddev.com/ai/engineering-has-an-agent-ownership-problem</link>
       <guid isPermaLink="true">https://leaddev.com/ai/engineering-has-an-agent-ownership-problem</guid>
-      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
       <category>工程管理与团队交付</category>
       <description>59% 的组织曾两次遭遇同一类 Agent 事故，说明 Agent 上线后缺少明确的责任人与复盘闭环。文章主张像对待生产服务一样为每个 Agent 指定 owner、定义 SLO 与事故流程，而不是让它们停留在实验脚本状态。 阅读价值：给每个 Agent 指定 owner 与事故流程，避免同类故障重复发生。（来源：LeadDev）</description>
     </item>
@@ -130,7 +162,7 @@
       <title>当 Agent 开始自己查数据，亚马逊押注 DuckDB</title>
       <link>http://www.geekpark.net/news/375231</link>
       <guid isPermaLink="true">http://www.geekpark.net/news/375231</guid>
-      <pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
       <category>产品 Taste 与 Agent 前沿</category>
       <description>AWS 在 re:Invent 上把 DuckDB 推上主舞台，主张开发者和 AI Agent 用同一套查询语言调动旗下各类数据分析服务，为 Agent 重构云基础设施。核心判断是 Agent 能否干活取决于能否从企业自有数据库取到真实答案，而非模型编造猜测。 阅读价值：让 Agent 直连结构化数据查询层，比堆模型更能解决真实业务问题。（来源：极客公园）</description>
     </item>
