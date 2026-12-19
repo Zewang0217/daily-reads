@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">5 天 / 20 篇</p>
+        <p class="stats">6 天 / 24 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-19">
+        <h2 class="day-title">
+          <time datetime="2026-12-19">2026-12-19</time>
+          <span class="weekday">周六</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/news/2026/12/linkedin-database-pin-migration" target="_blank" rel="noopener">LinkedIn 用 Database Pin 在不停机迁移中保住一致性</a>
+<span class="en">LinkedIn Uses Database PIN to Preserve Consistency During Live Database Migrations</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>LinkedIn 把 Oracle 到 MySQL 的金融系统迁移拆成按实体路由的短生命周期 Pin 记录，配合双向复制与 feature flag，让读写流量可以逐批切换而不破坏 read-after-write 一致性。关键取舍是放弃一次性大切换，用可回滚的细粒度路由换取零停机窗口。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>学习如何用路由层与特性开关做零停机数据迁移</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://www.infoq.com/news/2026/12/linkedin-database-pin-migration" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">System Design Newsletter</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://newsletter.systemdesign.one/p/hashicorp-vault-explained" target="_blank" rel="noopener">现代应用如何管理密码、API Key 与密钥</a>
+<span class="en">How Modern Apps Manage Passwords, API Keys, and Secrets</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章把凭据管理拆成密码哈希、API Key 签发与轮换、密钥注入与最小权限三条链路，强调不同凭据的生命周期与泄露后果完全不同，不能用同一套存储与分发方式。核心结论是密钥应尽量短命、可审计、可即时吊销，而不是长期静态配置。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>理清三类凭据的存储、轮换与吊销设计边界</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://newsletter.systemdesign.one/p/hashicorp-vault-explained" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/software-quality/junior-engineers-are-shipping-without-learning" target="_blank" rel="noopener">初级工程师在交付，却没有在学习</a>
+<span class="en">Junior engineers are shipping without learning</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>当 Agent 承担了大部分编码，初级工程师的产出速度上去了，但调试、拆解需求、读代码这些形成判断力的环节被跳过，团队会出现「能交付但不会诊断」的结构性缺口。文章主张把学习显性化：让新人先独立复现问题、解释 Agent 的改动，再允许合并。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>提醒 Tech Lead 在 Agent 时代重建新人成长路径</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">7 分钟</span>
+            <a class="read" href="https://leaddev.com/software-quality/junior-engineers-are-shipping-without-learning" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">OpenAI</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://openai.com/index/how-we-built-intelligent-ui" target="_blank" rel="noopener">ChatGPT 的 Intelligent UI 是怎么做出来的</a>
+<span class="en">How we built Intelligent UI in ChatGPT</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>OpenAI 没有让模型直接吐 HTML，而是定义新的响应格式，由服务端编译器生成结构化描述，再由客户端运行时和平台原生渲染器落地，从而在可控组件集合内实现动态界面。这个取舍把生成自由度限制在组件层，换来渲染一致性、可访问性与安全边界。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>理解 Agent 生成 UI 时格式、编译与渲染的分层取舍</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">9 分钟</span>
+            <a class="read" href="https://openai.com/index/how-we-built-intelligent-ui" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-18">
         <h2 class="day-title">
           <time datetime="2026-12-18">2026-12-18</time>

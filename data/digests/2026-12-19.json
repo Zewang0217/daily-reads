@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T11:09:08+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 36,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "LinkedIn 用 Database Pin 在不停机迁移中保住一致性",
+      "title_en": "LinkedIn Uses Database PIN to Preserve Consistency During Live Database Migrations",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/linkedin-database-pin-migration",
+      "published": "2026-12-18",
+      "insight": "LinkedIn 把 Oracle 到 MySQL 的金融系统迁移拆成按实体路由的短生命周期 Pin 记录，配合双向复制与 feature flag，让读写流量可以逐批切换而不破坏 read-after-write 一致性。关键取舍是放弃一次性大切换，用可回滚的细粒度路由换取零停机窗口。",
+      "value": "学习如何用路由层与特性开关做零停机数据迁移",
+      "minutes": 8
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "现代应用如何管理密码、API Key 与密钥",
+      "title_en": "How Modern Apps Manage Passwords, API Keys, and Secrets",
+      "source": "System Design Newsletter",
+      "url": "https://newsletter.systemdesign.one/p/hashicorp-vault-explained",
+      "published": "2026-12-17",
+      "insight": "文章把凭据管理拆成密码哈希、API Key 签发与轮换、密钥注入与最小权限三条链路，强调不同凭据的生命周期与泄露后果完全不同，不能用同一套存储与分发方式。核心结论是密钥应尽量短命、可审计、可即时吊销，而不是长期静态配置。",
+      "value": "理清三类凭据的存储、轮换与吊销设计边界",
+      "minutes": 10
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "初级工程师在交付，却没有在学习",
+      "title_en": "Junior engineers are shipping without learning",
+      "source": "LeadDev",
+      "url": "https://leaddev.com/software-quality/junior-engineers-are-shipping-without-learning",
+      "published": "2026-12-16",
+      "insight": "当 Agent 承担了大部分编码，初级工程师的产出速度上去了，但调试、拆解需求、读代码这些形成判断力的环节被跳过，团队会出现「能交付但不会诊断」的结构性缺口。文章主张把学习显性化：让新人先独立复现问题、解释 Agent 的改动，再允许合并。",
+      "value": "提醒 Tech Lead 在 Agent 时代重建新人成长路径",
+      "minutes": 7
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "ChatGPT 的 Intelligent UI 是怎么做出来的",
+      "title_en": "How we built Intelligent UI in ChatGPT",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "published": "2026-12-18",
+      "insight": "OpenAI 没有让模型直接吐 HTML，而是定义新的响应格式，由服务端编译器生成结构化描述，再由客户端运行时和平台原生渲染器落地，从而在可控组件集合内实现动态界面。这个取舍把生成自由度限制在组件层，换来渲染一致性、可访问性与安全边界。",
+      "value": "理解 Agent 生成 UI 时格式、编译与渲染的分层取舍",
+      "minutes": 9
+    }
+  ]
+}
