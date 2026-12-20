@@ -5,7 +5,39 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 11:09:08 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 11:17:32 +0000</lastBuildDate>
+    <item>
+      <title>Netflix 用语义 ID 做生成式推荐（Generative Recommendation at Netflix with Semantic IDs）</title>
+      <link>https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4</link>
+      <guid isPermaLink="true">https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4</guid>
+      <pubDate>Sun, 20 Dec 2026 19:17:32 +0800</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>Netflix 把新剧的简介、演员等元数据编码成 Semantic IDs，让生成式推荐模型在几乎没有观看历史时也能找到目标受众，而不是依赖协同过滤的冷启动信号。核心取舍是用语义先验替代行为数据，把推荐从「看过什么」转向「内容是什么」。 阅读价值：冷启动场景下用语义先验替代行为信号的推荐架构思路。（来源：Netflix Tech Blog）</description>
+    </item>
+    <item>
+      <title>Uber 如何每月评估百万次 Agentic Skill 调用（How Uber Evaluates A Million Agentic Skill Calls Every Month）</title>
+      <link>https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic</guid>
+      <pubDate>Sun, 20 Dec 2026 19:17:32 +0800</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>Uber 为 AI agent 的 skill 调用建立了每月百万量级的评估体系，把 skill 当作需要持续验证的接口而非一次性提示词。文章拆解了评估指标与反馈闭环如何嵌入生产调用链路，让 agent 能力退化能被及时发现。 阅读价值：把 agent skill 当接口做持续评估，而非一次性提示词。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>AI 让烂代码看起来很好（AI makes bad code look good）</title>
+      <link>https://leaddev.com/ai/ai-makes-bad-code-look-good</link>
+      <guid isPermaLink="true">https://leaddev.com/ai/ai-makes-bad-code-look-good</guid>
+      <pubDate>Sun, 20 Dec 2026 19:17:32 +0800</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>AI 生成的代码在表面可读性和注释完整度上往往优于人工代码，导致 code review 的注意力被「看起来对」的假象吸走，真正的逻辑缺陷和边界问题反而漏检。作者给出把审查重心从风格转向行为验证的具体做法，避免 AI 代码绕过评审。 阅读价值：调整 code review 重心，防止 AI 代码的表面质量掩盖缺陷。（来源：LeadDev）</description>
+    </item>
+    <item>
+      <title>AI 设计工具先给复杂，设计师要做减法（Quoting Hang Xu）</title>
+      <link>https://simonwillison.net/2026/Dec/18/hang-xu</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/18/hang-xu</guid>
+      <pubDate>Sun, 20 Dec 2026 19:17:32 +0800</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>与从 MVP 逐步加功能的传统路径相反，AI 设计工具一上来就生成大而全的复杂方案，设计师的核心工作从「决定做什么」变成「决定删掉什么」。这要求产品团队重新定义设计评审标准，把删减和取舍当作主要产出。 阅读价值：AI 生成过剩时，产品设计的核心能力转向删减与取舍。（来源：Simon Willison）</description>
+    </item>
     <item>
       <title>LinkedIn 用 Database Pin 在不停机迁移中保住一致性（LinkedIn Uses Database PIN to Preserve Consistency During Live Database Migrations）</title>
       <link>https://www.infoq.com/news/2026/12/linkedin-database-pin-migration</link>

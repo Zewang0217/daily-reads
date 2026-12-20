@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T11:17:32+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 35,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "Netflix 用语义 ID 做生成式推荐",
+      "title_en": "Generative Recommendation at Netflix with Semantic IDs",
+      "source": "Netflix Tech Blog",
+      "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
+      "published": "2026-12-19",
+      "insight": "Netflix 把新剧的简介、演员等元数据编码成 Semantic IDs，让生成式推荐模型在几乎没有观看历史时也能找到目标受众，而不是依赖协同过滤的冷启动信号。核心取舍是用语义先验替代行为数据，把推荐从「看过什么」转向「内容是什么」。",
+      "value": "冷启动场景下用语义先验替代行为信号的推荐架构思路。",
+      "minutes": 12
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "Uber 如何每月评估百万次 Agentic Skill 调用",
+      "title_en": "How Uber Evaluates A Million Agentic Skill Calls Every Month",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic",
+      "published": "2026-12-16",
+      "insight": "Uber 为 AI agent 的 skill 调用建立了每月百万量级的评估体系，把 skill 当作需要持续验证的接口而非一次性提示词。文章拆解了评估指标与反馈闭环如何嵌入生产调用链路，让 agent 能力退化能被及时发现。",
+      "value": "把 agent skill 当接口做持续评估，而非一次性提示词。",
+      "minutes": 10
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "AI 让烂代码看起来很好",
+      "title_en": "AI makes bad code look good",
+      "source": "LeadDev",
+      "url": "https://leaddev.com/ai/ai-makes-bad-code-look-good",
+      "published": "2026-12-15",
+      "insight": "AI 生成的代码在表面可读性和注释完整度上往往优于人工代码，导致 code review 的注意力被「看起来对」的假象吸走，真正的逻辑缺陷和边界问题反而漏检。作者给出把审查重心从风格转向行为验证的具体做法，避免 AI 代码绕过评审。",
+      "value": "调整 code review 重心，防止 AI 代码的表面质量掩盖缺陷。",
+      "minutes": 8
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "AI 设计工具先给复杂，设计师要做减法",
+      "title_en": "Quoting Hang Xu",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/18/hang-xu",
+      "published": "2026-12-18",
+      "insight": "与从 MVP 逐步加功能的传统路径相反，AI 设计工具一上来就生成大而全的复杂方案，设计师的核心工作从「决定做什么」变成「决定删掉什么」。这要求产品团队重新定义设计评审标准，把删减和取舍当作主要产出。",
+      "value": "AI 生成过剩时，产品设计的核心能力转向删减与取舍。",
+      "minutes": 5
+    }
+  ]
+}

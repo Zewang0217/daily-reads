@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">6 天 / 24 篇</p>
+        <p class="stats">7 天 / 28 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-20">
+        <h2 class="day-title">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <span class="weekday">周日</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">Netflix Tech Blog</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">Netflix 用语义 ID 做生成式推荐</a>
+<span class="en">Generative Recommendation at Netflix with Semantic IDs</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Netflix 把新剧的简介、演员等元数据编码成 Semantic IDs，让生成式推荐模型在几乎没有观看历史时也能找到目标受众，而不是依赖协同过滤的冷启动信号。核心取舍是用语义先验替代行为数据，把推荐从「看过什么」转向「内容是什么」。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>冷启动场景下用语义先验替代行为信号的推荐架构思路。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">12 分钟</span>
+            <a class="read" href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic" target="_blank" rel="noopener">Uber 如何每月评估百万次 Agentic Skill 调用</a>
+<span class="en">How Uber Evaluates A Million Agentic Skill Calls Every Month</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Uber 为 AI agent 的 skill 调用建立了每月百万量级的评估体系，把 skill 当作需要持续验证的接口而非一次性提示词。文章拆解了评估指标与反馈闭环如何嵌入生产调用链路，让 agent 能力退化能被及时发现。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>把 agent skill 当接口做持续评估，而非一次性提示词。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/ai/ai-makes-bad-code-look-good" target="_blank" rel="noopener">AI 让烂代码看起来很好</a>
+<span class="en">AI makes bad code look good</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>AI 生成的代码在表面可读性和注释完整度上往往优于人工代码，导致 code review 的注意力被「看起来对」的假象吸走，真正的逻辑缺陷和边界问题反而漏检。作者给出把审查重心从风格转向行为验证的具体做法，避免 AI 代码绕过评审。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>调整 code review 重心，防止 AI 代码的表面质量掩盖缺陷。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://leaddev.com/ai/ai-makes-bad-code-look-good" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Simon Willison</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://simonwillison.net/2026/Dec/18/hang-xu" target="_blank" rel="noopener">AI 设计工具先给复杂，设计师要做减法</a>
+<span class="en">Quoting Hang Xu</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>与从 MVP 逐步加功能的传统路径相反，AI 设计工具一上来就生成大而全的复杂方案，设计师的核心工作从「决定做什么」变成「决定删掉什么」。这要求产品团队重新定义设计评审标准，把删减和取舍当作主要产出。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>AI 生成过剩时，产品设计的核心能力转向删减与取舍。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">5 分钟</span>
+            <a class="read" href="https://simonwillison.net/2026/Dec/18/hang-xu" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-19">
         <h2 class="day-title">
           <time datetime="2026-12-19">2026-12-19</time>
