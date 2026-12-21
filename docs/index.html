@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">7 天 / 28 篇</p>
+        <p class="stats">8 天 / 32 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-21">
+        <h2 class="day-title">
+          <time datetime="2026-12-21">2026-12-21</time>
+          <span class="weekday">周一</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/news/2026/12/kiro-crew-software-factory" target="_blank" rel="noopener">Kiro Crew 如何让软件工厂每周稳定合并 1000 个 PR</a>
+<span class="en">Kiro Crew Keeps a Software Factory Stable at 1,000 PRs a Week</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>三名全职工程师用编码 Agent 工作区在七天内合并了 1000 个 PR，文章重点复盘了维持这一吞吐量所需的控制机制，而非速度本身。真正的工程难点在于用流程与护栏把 Agent 产出约束在可合并、可回滚的范围内。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>高吞吐 Agent 流水线的稳定性护栏设计，可直接借鉴到团队自动化交付流程。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://www.infoq.com/news/2026/12/kiro-crew-software-factory" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/how-openai-built-chatgpts-ad-stack" target="_blank" rel="noopener">OpenAI 如何搭建 ChatGPT 广告系统：对话式广告架构入门</a>
+<span class="en">How OpenAI Built ChatGPT’s Ad Stack: An Intro to Chat-Based Ad Systems</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章通过与两位 OpenAI 技术人员的对话，拆解了在对话流中插入广告所需的系统分层：从广告候选召回、相关性排序到与生成内容的融合与展示约束。核心取舍在于广告必须在对话语境中保持有用性，而不能打断回答的连贯性。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>理解对话式广告的召回排序与内容融合架构，对设计 Agent 内嵌商业化有直接参考。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">14 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/how-openai-built-chatgpts-ad-stack" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">Will Larson</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://lethain.com/eval-eng-perf-2026" target="_blank" rel="noopener">2026 年，工程绩效评估变了吗？</a>
+<span class="en">Has evaluating engineering performance changed in 2026?</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Will Larson 从一位初级工程师的提问出发，讨论在 AI 承担越来越多编码工作时，如何培养独立技术判断力这一评估维度。文章强调多年未变的核心仍是判断力与决策质量，而非产出速度指标。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>为 AI 时代的工程师绩效与成长评估提供可落地的判断力导向框架。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://lethain.com/eval-eng-perf-2026" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">OpenAI</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">保持人在回路：量化人类对 Agent 主导 AI 研究的监督</a>
+<span class="en">Staying in the loop: Measuring human oversight of agent-mediated AI research</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>OpenAI 用 Codex 设计实验时的决策记录作为观测对象，统计研究人员能识别出这些决策的比例，从而把「人类监督」从口号变成可度量的指标。这一做法把 Agent 自主性与人类可控性之间的张力转化为可追踪的数据。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>提供量化 Agent 人类监督程度的方法，可用于设计可信赖的 Agent 产品。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">9 分钟</span>
+            <a class="read" href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-20">
         <h2 class="day-title">
           <time datetime="2026-12-20">2026-12-20</time>

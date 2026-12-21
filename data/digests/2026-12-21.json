@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T13:41:04+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 35,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "Kiro Crew 如何让软件工厂每周稳定合并 1000 个 PR",
+      "title_en": "Kiro Crew Keeps a Software Factory Stable at 1,000 PRs a Week",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/kiro-crew-software-factory",
+      "published": "2026-12-21",
+      "insight": "三名全职工程师用编码 Agent 工作区在七天内合并了 1000 个 PR，文章重点复盘了维持这一吞吐量所需的控制机制，而非速度本身。真正的工程难点在于用流程与护栏把 Agent 产出约束在可合并、可回滚的范围内。",
+      "value": "高吞吐 Agent 流水线的稳定性护栏设计，可直接借鉴到团队自动化交付流程。",
+      "minutes": 10
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "OpenAI 如何搭建 ChatGPT 广告系统：对话式广告架构入门",
+      "title_en": "How OpenAI Built ChatGPT’s Ad Stack: An Intro to Chat-Based Ad Systems",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/how-openai-built-chatgpts-ad-stack",
+      "published": "2026-12-14",
+      "insight": "文章通过与两位 OpenAI 技术人员的对话，拆解了在对话流中插入广告所需的系统分层：从广告候选召回、相关性排序到与生成内容的融合与展示约束。核心取舍在于广告必须在对话语境中保持有用性，而不能打断回答的连贯性。",
+      "value": "理解对话式广告的召回排序与内容融合架构，对设计 Agent 内嵌商业化有直接参考。",
+      "minutes": 14
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "2026 年，工程绩效评估变了吗？",
+      "title_en": "Has evaluating engineering performance changed in 2026?",
+      "source": "Will Larson",
+      "url": "https://lethain.com/eval-eng-perf-2026",
+      "published": "2026-12-20",
+      "insight": "Will Larson 从一位初级工程师的提问出发，讨论在 AI 承担越来越多编码工作时，如何培养独立技术判断力这一评估维度。文章强调多年未变的核心仍是判断力与决策质量，而非产出速度指标。",
+      "value": "为 AI 时代的工程师绩效与成长评估提供可落地的判断力导向框架。",
+      "minutes": 8
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "保持人在回路：量化人类对 Agent 主导 AI 研究的监督",
+      "title_en": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "published": "2026-12-18",
+      "insight": "OpenAI 用 Codex 设计实验时的决策记录作为观测对象，统计研究人员能识别出这些决策的比例，从而把「人类监督」从口号变成可度量的指标。这一做法把 Agent 自主性与人类可控性之间的张力转化为可追踪的数据。",
+      "value": "提供量化 Agent 人类监督程度的方法，可用于设计可信赖的 Agent 产品。",
+      "minutes": 9
+    }
+  ]
+}
