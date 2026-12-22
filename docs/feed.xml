@@ -5,7 +5,39 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 13:41:04 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 13:05:12 +0000</lastBuildDate>
+    <item>
+      <title>Pinterest 重建 Guardian 滥用检测平台：索引列规模从 2 万降至 1 千（Pinterest Rebuilds Guardian Abuse Platform, Reducing Indexed Data Scale from 20K to 1K Columns）</title>
+      <link>https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse</link>
+      <guid isPermaLink="true">https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse</guid>
+      <pubDate>Tue, 22 Dec 2026 21:05:12 +0800</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>Pinterest 把单体 Guardian 拆成分析、持续事件处理、历史回放三条独立执行路径，基于 StarRocks、Flink 与 Iceberg 重建，索引数据集列数从 2 万压缩到 1 千，特征发现查询降到亚秒级。核心取舍是用列裁剪和路径解耦换取查询延迟，而不是继续在单体上堆资源。 阅读价值：实时风控平台拆路径、压列宽的具体做法，可直接借鉴到高并发检测系统。（来源：InfoQ）</description>
+    </item>
+    <item>
+      <title>10 个 AI 评估核心概念，讲清楚（10 Essential AI Evaluation Concepts Explained, Simply）</title>
+      <link>https://newsletter.systemdesign.one/p/10-ai-evaluation-concepts</link>
+      <guid isPermaLink="true">https://newsletter.systemdesign.one/p/10-ai-evaluation-concepts</guid>
+      <pubDate>Tue, 22 Dec 2026 21:05:12 +0800</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>文章把前沿实验室评估模型的方式拆成评分细则、LLM 裁判、RAG 指标等十个可操作概念，强调评估本身是一套需要设计的系统而非事后抽查。对 Agent 工程师而言，关键是把评估指标与检索、生成各环节对齐，才能定位失败发生在哪一层。 阅读价值：建立可复用的 Agent 评估指标体系，避免只凭主观感受判断效果。（来源：System Design Newsletter）</description>
+    </item>
+    <item>
+      <title>AI 提速正在耗尽工程团队的精力（AI speed is burning out engineering teams）</title>
+      <link>https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams</link>
+      <guid isPermaLink="true">https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams</guid>
+      <pubDate>Tue, 22 Dec 2026 21:05:12 +0800</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>文章指出 AI 让交付变快后，团队得到的不是更多休息而是更多工作，速度红利被直接转化为更高的吞吐预期。管理者若不主动设定节奏与边界，AI 提效会持续推高团队负荷，最终以倦怠和人员流失收场。 阅读价值：提醒 Tech Lead 在提效后重设交付节奏，防止速度红利变成团队透支。（来源：LeadDev）</description>
+    </item>
+    <item>
+      <title>Y Combinator 如何为 AI 重塑自己（How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator）</title>
+      <link>https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator</link>
+      <guid isPermaLink="true">https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator</guid>
+      <pubDate>Tue, 22 Dec 2026 21:05:12 +0800</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>Jared Friedman 复盘 YC 的 AI 原生改造：AI 编程让创业公司在孵化期内就能做到 200 万美元 ARR，并判断下一个大市场是「为 Agent 而非为人构建产品」。这背后是产品形态与分发逻辑的整体迁移，而非给旧流程加一个 AI 功能。 阅读价值：理解 Agent 时代的产品分发与创业节奏变化，校准自己的产品方向。（来源：Latent Space）</description>
+    </item>
     <item>
       <title>Kiro Crew 如何让软件工厂每周稳定合并 1000 个 PR（Kiro Crew Keeps a Software Factory Stable at 1,000 PRs a Week）</title>
       <link>https://www.infoq.com/news/2026/12/kiro-crew-software-factory</link>

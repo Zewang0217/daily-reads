@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">8 天 / 32 篇</p>
+        <p class="stats">9 天 / 36 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-22">
+        <h2 class="day-title">
+          <time datetime="2026-12-22">2026-12-22</time>
+          <span class="weekday">周二</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse" target="_blank" rel="noopener">Pinterest 重建 Guardian 滥用检测平台：索引列规模从 2 万降至 1 千</a>
+<span class="en">Pinterest Rebuilds Guardian Abuse Platform, Reducing Indexed Data Scale from 20K to 1K Columns</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Pinterest 把单体 Guardian 拆成分析、持续事件处理、历史回放三条独立执行路径，基于 StarRocks、Flink 与 Iceberg 重建，索引数据集列数从 2 万压缩到 1 千，特征发现查询降到亚秒级。核心取舍是用列裁剪和路径解耦换取查询延迟，而不是继续在单体上堆资源。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>实时风控平台拆路径、压列宽的具体做法，可直接借鉴到高并发检测系统。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">System Design Newsletter</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://newsletter.systemdesign.one/p/10-ai-evaluation-concepts" target="_blank" rel="noopener">10 个 AI 评估核心概念，讲清楚</a>
+<span class="en">10 Essential AI Evaluation Concepts Explained, Simply</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章把前沿实验室评估模型的方式拆成评分细则、LLM 裁判、RAG 指标等十个可操作概念，强调评估本身是一套需要设计的系统而非事后抽查。对 Agent 工程师而言，关键是把评估指标与检索、生成各环节对齐，才能定位失败发生在哪一层。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>建立可复用的 Agent 评估指标体系，避免只凭主观感受判断效果。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://newsletter.systemdesign.one/p/10-ai-evaluation-concepts" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams" target="_blank" rel="noopener">AI 提速正在耗尽工程团队的精力</a>
+<span class="en">AI speed is burning out engineering teams</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章指出 AI 让交付变快后，团队得到的不是更多休息而是更多工作，速度红利被直接转化为更高的吞吐预期。管理者若不主动设定节奏与边界，AI 提效会持续推高团队负荷，最终以倦怠和人员流失收场。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>提醒 Tech Lead 在提效后重设交付节奏，防止速度红利变成团队透支。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">7 分钟</span>
+            <a class="read" href="https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Latent Space</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator" target="_blank" rel="noopener">Y Combinator 如何为 AI 重塑自己</a>
+<span class="en">How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Jared Friedman 复盘 YC 的 AI 原生改造：AI 编程让创业公司在孵化期内就能做到 200 万美元 ARR，并判断下一个大市场是「为 Agent 而非为人构建产品」。这背后是产品形态与分发逻辑的整体迁移，而非给旧流程加一个 AI 功能。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>理解 Agent 时代的产品分发与创业节奏变化，校准自己的产品方向。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">25 分钟</span>
+            <a class="read" href="https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-21">
         <h2 class="day-title">
           <time datetime="2026-12-21">2026-12-21</time>
