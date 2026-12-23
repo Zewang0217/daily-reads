@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">9 天 / 36 篇</p>
+        <p class="stats">10 天 / 40 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-23">
+        <h2 class="day-title">
+          <time datetime="2026-12-23">2026-12-23</time>
+          <span class="weekday">周三</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">InfoQ</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://www.infoq.com/news/2026/12/ai-code-review" target="_blank" rel="noopener">Anthropic 用结果驱动的策略扩展代码评审，回滚量减少三分之二</a>
+<span class="en">Anthropic Scales Code Review with Outcome-Driven Policies, Cutting Reverts by Two-Thirds</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Anthropic 在 PR 数量激增后构建了 Claude Approvals 策略引擎，按风险把变更路由给 0、1 或 2 名人工评审，并每日审计生产结果反哺策略。到 2026 年 11 月，96% 的变更只需至多一名评审，每千次合并的回滚从 4.9 降到 1.6，审批等待时间同步缩短。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>用生产结果反向校准评审路由，是 AI 时代控制变更风险的可复制范式。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">8 分钟</span>
+            <a class="read" href="https://www.infoq.com/news/2026/12/ai-code-review" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/how-to-make-a-stronger-model-by-stitching" target="_blank" rel="noopener">如何把多个模型拼接成一个更强的模型</a>
+<span class="en">How To Make A Stronger Model By Stitching Together Multiple Models</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章拆解了模型集成与拼接的多种组合方式，说明如何用多个弱模型的分工与投票换取单模型的稳定性提升。核心取舍在于推理成本与延迟的倍增，以及各子模型输出如何对齐与融合。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>理解多模型组合的成本与收益边界，为 Agent 系统设计提供架构参考。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/how-to-make-a-stronger-model-by-stitching" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are" target="_blank" rel="noopener">AI 让工程师看起来比实际更资深</a>
+<span class="en">AI makes engineers look more senior than they are</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章指出 AI 工具让初级工程师能快速产出看似资深的代码与方案，传统以产出速度判断资历的评估方式因此失效。管理者需要转向考察问题定义、取舍判断与对系统长期影响的把握，而非代码量。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>提醒 Tech Lead 重设晋升与评审标准，避免被 AI 放大的表面产出误导。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">7 分钟</span>
+            <a class="read" href="https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Simon Willison</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://simonwillison.net/2026/Dec/23/boris-cherny" target="_blank" rel="noopener">Boris Cherny 谈 Claude Code：从 6 个月路线图到几乎全自动写码</a>
+<span class="en">Quoting Boris Cherny</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Claude Code 上线时 Claude 只写了 Anthropic 合并代码的低个位数百分比，十五个月后超过 80%，如今接近 100%，作者已一年多没手写代码。团队最初的 6 个月路线图要 4-6 个月才能完成，而后续路线图被压缩到数周，产品节奏被模型能力直接改写。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>揭示 Agent 产品规划周期如何随模型能力跃迁而重构，值得产品团队借鉴。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">5 分钟</span>
+            <a class="read" href="https://simonwillison.net/2026/Dec/23/boris-cherny" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-22">
         <h2 class="day-title">
           <time datetime="2026-12-22">2026-12-22</time>

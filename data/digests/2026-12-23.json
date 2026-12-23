@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T12:48:29+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 33,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "Anthropic 用结果驱动的策略扩展代码评审，回滚量减少三分之二",
+      "title_en": "Anthropic Scales Code Review with Outcome-Driven Policies, Cutting Reverts by Two-Thirds",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/ai-code-review",
+      "published": "2026-12-22",
+      "insight": "Anthropic 在 PR 数量激增后构建了 Claude Approvals 策略引擎，按风险把变更路由给 0、1 或 2 名人工评审，并每日审计生产结果反哺策略。到 2026 年 11 月，96% 的变更只需至多一名评审，每千次合并的回滚从 4.9 降到 1.6，审批等待时间同步缩短。",
+      "value": "用生产结果反向校准评审路由，是 AI 时代控制变更风险的可复制范式。",
+      "minutes": 8
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "如何把多个模型拼接成一个更强的模型",
+      "title_en": "How To Make A Stronger Model By Stitching Together Multiple Models",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/how-to-make-a-stronger-model-by-stitching",
+      "published": "2026-12-22",
+      "insight": "文章拆解了模型集成与拼接的多种组合方式，说明如何用多个弱模型的分工与投票换取单模型的稳定性提升。核心取舍在于推理成本与延迟的倍增，以及各子模型输出如何对齐与融合。",
+      "value": "理解多模型组合的成本与收益边界，为 Agent 系统设计提供架构参考。",
+      "minutes": 10
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "AI 让工程师看起来比实际更资深",
+      "title_en": "AI makes engineers look more senior than they are",
+      "source": "LeadDev",
+      "url": "https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are",
+      "published": "2026-12-23",
+      "insight": "文章指出 AI 工具让初级工程师能快速产出看似资深的代码与方案，传统以产出速度判断资历的评估方式因此失效。管理者需要转向考察问题定义、取舍判断与对系统长期影响的把握，而非代码量。",
+      "value": "提醒 Tech Lead 重设晋升与评审标准，避免被 AI 放大的表面产出误导。",
+      "minutes": 7
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "Boris Cherny 谈 Claude Code：从 6 个月路线图到几乎全自动写码",
+      "title_en": "Quoting Boris Cherny",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/23/boris-cherny",
+      "published": "2026-12-23",
+      "insight": "Claude Code 上线时 Claude 只写了 Anthropic 合并代码的低个位数百分比，十五个月后超过 80%，如今接近 100%，作者已一年多没手写代码。团队最初的 6 个月路线图要 4-6 个月才能完成，而后续路线图被压缩到数周，产品节奏被模型能力直接改写。",
+      "value": "揭示 Agent 产品规划周期如何随模型能力跃迁而重构，值得产品团队借鉴。",
+      "minutes": 5
+    }
+  ]
+}
