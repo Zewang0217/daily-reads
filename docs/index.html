@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">11 天 / 44 篇</p>
+        <p class="stats">12 天 / 48 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2026-12-25">
+        <h2 class="day-title">
+          <time datetime="2026-12-25">2026-12-25</time>
+          <span class="weekday">周五</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">Cloudflare Blog</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.cloudflare.com/dos-protection-stun-turn" target="_blank" rel="noopener">我们如何为 Cloudflare Realtime 构建 UDP 洪水防护</a>
+<span class="en">How we built UDP flood protection for Cloudflare Realtime</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>2025 年一次流量突发导致事故后，团队没有依赖通用 DDoS 清洗，而是在边缘用 eBPF socket filter 自建 UDP 抗 DoS 层，把过滤下沉到内核态以保住实时业务的延迟预算。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>边缘自建内核态防护的取舍，适合做高可用实时系统的人参考。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://blog.cloudflare.com/dos-protection-stun-turn" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/the-different-database-shapes-and" target="_blank" rel="noopener">数据库的几种形态，以及它们为何存在</a>
+<span class="en">The Different Database Shapes and Why They Exist</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章按数据访问模式而非厂商分类，解释关系型、KV、文档、列存、图等形态各自解决哪类查询与写入瓶颈，以及为什么没有一种形态能通吃。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>建立按访问模式选型的直觉，避免被产品名牵着走。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">9 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/the-different-database-shapes-and" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">LeadDev</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it" target="_blank" rel="noopener">银行交付 AI 代码的速度已超过测试能力</a>
+<span class="en">Banks are shipping AI code faster than they can test it</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>银行在 AI 辅助编码下代码产出提速，但测试与验证环节没有同步扩容，导致交付管线出现新的瓶颈与风险敞口。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>提醒团队把验证能力当作与生成能力同等的基础设施来投资。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">7 分钟</span>
+            <a class="read" href="https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Latent Space</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://latent.space/p/greptile" target="_blank" rel="noopener">人类代码评审之死？</a>
+<span class="en">The Death of Human Code Review?</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Greptile 的客户在官方开放之前就主动给机器人授予了合并 PR 的权限，而构建者自己最清楚它会在哪些地方出错，这种信任与风险的错位正是 AI 评审产品的核心张力。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>思考 Agent 接管评审时，权限边界与可解释性该如何设计。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">14 分钟</span>
+            <a class="read" href="https://latent.space/p/greptile" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-24">
         <h2 class="day-title">
           <time datetime="2026-12-24">2026-12-24</time>

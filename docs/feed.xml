@@ -5,7 +5,39 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:53:56 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:44:58 +0000</lastBuildDate>
+    <item>
+      <title>我们如何为 Cloudflare Realtime 构建 UDP 洪水防护（How we built UDP flood protection for Cloudflare Realtime）</title>
+      <link>https://blog.cloudflare.com/dos-protection-stun-turn</link>
+      <guid isPermaLink="true">https://blog.cloudflare.com/dos-protection-stun-turn</guid>
+      <pubDate>Fri, 25 Dec 2026 20:44:58 +0800</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>2025 年一次流量突发导致事故后，团队没有依赖通用 DDoS 清洗，而是在边缘用 eBPF socket filter 自建 UDP 抗 DoS 层，把过滤下沉到内核态以保住实时业务的延迟预算。 阅读价值：边缘自建内核态防护的取舍，适合做高可用实时系统的人参考。（来源：Cloudflare Blog）</description>
+    </item>
+    <item>
+      <title>数据库的几种形态，以及它们为何存在（The Different Database Shapes and Why They Exist）</title>
+      <link>https://blog.bytebytego.com/p/the-different-database-shapes-and</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/the-different-database-shapes-and</guid>
+      <pubDate>Fri, 25 Dec 2026 20:44:58 +0800</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>文章按数据访问模式而非厂商分类，解释关系型、KV、文档、列存、图等形态各自解决哪类查询与写入瓶颈，以及为什么没有一种形态能通吃。 阅读价值：建立按访问模式选型的直觉，避免被产品名牵着走。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>银行交付 AI 代码的速度已超过测试能力（Banks are shipping AI code faster than they can test it）</title>
+      <link>https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it</link>
+      <guid isPermaLink="true">https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it</guid>
+      <pubDate>Fri, 25 Dec 2026 20:44:58 +0800</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>银行在 AI 辅助编码下代码产出提速，但测试与验证环节没有同步扩容，导致交付管线出现新的瓶颈与风险敞口。 阅读价值：提醒团队把验证能力当作与生成能力同等的基础设施来投资。（来源：LeadDev）</description>
+    </item>
+    <item>
+      <title>人类代码评审之死？（The Death of Human Code Review?）</title>
+      <link>https://latent.space/p/greptile</link>
+      <guid isPermaLink="true">https://latent.space/p/greptile</guid>
+      <pubDate>Fri, 25 Dec 2026 20:44:58 +0800</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>Greptile 的客户在官方开放之前就主动给机器人授予了合并 PR 的权限，而构建者自己最清楚它会在哪些地方出错，这种信任与风险的错位正是 AI 评审产品的核心张力。 阅读价值：思考 Agent 接管评审时，权限边界与可解释性该如何设计。（来源：Latent Space）</description>
+    </item>
     <item>
       <title>构建 Netflix 广告实时实体图（Building a Real-Time Ads Entity Graph）</title>
       <link>https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4</link>
