@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import math
 import re
 from dataclasses import dataclass
@@ -9,6 +10,9 @@ from datetime import datetime, timedelta
 
 from .config import Settings
 from .fetch import Entry
+
+log = logging.getLogger(__name__)
+_FALLBACK_WINDOW_DAYS = 14
 
 # 版本更新、发布通告、营销口径：用户明确要求剔除。
 _LOW_SIGNAL_RE = re.compile(
@@ -57,10 +61,10 @@ def score_entry(entry: Entry, keywords: tuple[str, ...], now: datetime) -> float
     return score
 
 
-def _within_window(entry: Entry, settings: Settings, now: datetime) -> bool:
+def _within_window(entry: Entry, window_days: int, now: datetime) -> bool:
     if entry.published is None:
         return True  # 部分 Atom 源无日期，交给模型按标题判断
-    return entry.published >= now - timedelta(days=settings.window_days)
+    return entry.published >= now - timedelta(days=window_days)
 
 
 def select_candidates(
@@ -75,25 +79,41 @@ def select_candidates(
     seen_titles: set[str] = set()
     by_category: dict[str, list[tuple[float, Entry]]] = {c.id: [] for c in settings.categories}
 
-    for entry in entries:
-        if entry.url in seen:
-            continue
-        if not _within_window(entry, settings, now):
-            continue
-        if is_low_signal(entry):
-            continue
+    categories = {category.id: category for category in settings.categories}
+
+    def add_entry(entry: Entry, window_days: int) -> None:
+        if entry.category not in categories or entry.url in seen:
+            return
+        if not _within_window(entry, window_days, now) or is_low_signal(entry):
+            return
 
         title_key = re.sub(r"\W+", "", entry.title.lower())
         if not title_key or title_key in seen_titles:
-            continue
+            return
         seen_titles.add(title_key)
 
-        category = next((c for c in settings.categories if c.id == entry.category), None)
-        if category is None:
-            continue
+        score = score_entry(entry, categories[entry.category].keywords, now)
+        by_category[entry.category].append((score, entry))
 
-        score = score_entry(entry, category.keywords, now)
-        by_category[category.id].append((score, entry))
+    # Preserve the normal window and original ranking for every healthy category.
+    for entry in entries:
+        add_entry(entry, settings.window_days)
+
+    missing = {category.id for category in settings.categories if not by_category[category.id]}
+    if missing and settings.window_days < _FALLBACK_WINDOW_DAYS:
+        # Only empty categories may use older articles; the same dedupe and
+        # quality checks apply, including titles already accepted in the first pass.
+        for entry in entries:
+            if entry.category in missing:
+                add_entry(entry, _FALLBACK_WINDOW_DAYS)
+        for category in settings.categories:
+            if category.id in missing:
+                log.info(
+                    "fallback window: %s, %d days, %d eligible entries",
+                    category.name,
+                    _FALLBACK_WINDOW_DAYS,
+                    len(by_category[category.id]),
+                )
 
     selected: list[Candidate] = []
     index = 1
