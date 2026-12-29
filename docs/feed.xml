@@ -5,7 +5,39 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:44:58 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 14:06:44 +0000</lastBuildDate>
+    <item>
+      <title>从九小时到一小时：Netflix 如何重构其片库机器学习平台（From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog）</title>
+      <link>https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4</link>
+      <guid isPermaLink="true">https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4</guid>
+      <pubDate>Tue, 29 Dec 2026 22:06:44 +0800</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>Netflix 复盘发现，片库 ML 流水线的大部分时间都花在等待上，于是重构了为每部新片生成 artwork、clip、synopsis 与 tags、分级等资产的调度与执行路径，把端到端耗时从九小时压到一小时。 阅读价值：识别流水线中的等待瓶颈，比优化单点算力更能带来数量级收益。（来源：Netflix Tech Blog）</description>
+    </item>
+    <item>
+      <title>Meta 的 Andromeda 如何每秒评估十亿级广告（How Meta’s Andromeda Evaluates More Than a Billion Ads per Second）</title>
+      <link>https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more</guid>
+      <pubDate>Tue, 29 Dec 2026 22:06:44 +0800</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>文章拆解 Andromeda 如何在每秒十亿级广告候选上完成评估，重点在于把召回与排序的算力预算、模型分层和硬件约束放在同一张架构图里权衡。 阅读价值：理解超大规模检索排序系统的分层取舍与算力预算分配。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>你无法强迫人们修东西：Colin Percival 访谈（You Can&#39;t Force People to Fix Things: An Interview with Colin Percival）</title>
+      <link>https://simonwillison.net/2026/Dec/27/hn-51072289</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/27/hn-51072289</guid>
+      <pubDate>Tue, 29 Dec 2026 22:06:44 +0800</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>Simon Willison 指出，自从重度使用 coding agent 后，他对技术债的容忍度大幅下降：过去积累技术债是用短期速度换长期偿还，如今修复成本骤降，继续欠债已不再划算。 阅读价值：AI 降低修复成本后，技术债的取舍公式需要重新计算。（来源：Simon Willison）</description>
+    </item>
+    <item>
+      <title>结束与开始（Endings and Beginnings）</title>
+      <link>https://simonwillison.net/2026/Dec/27/endings-and-beginnings</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/27/endings-and-beginnings</guid>
+      <pubDate>Tue, 29 Dec 2026 22:06:44 +0800</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>Armin Ronacher 的年终复盘梳理了 agentic engineering 的现状与下一步缺口，并警告：主动退出这场变革的人，恰恰是最需要参与引导方向的那批资深工程师。 阅读价值：看清 Agent 工程的能力边界，以及资深工程师缺席的代价。（来源：Simon Willison）</description>
+    </item>
     <item>
       <title>我们如何为 Cloudflare Realtime 构建 UDP 洪水防护（How we built UDP flood protection for Cloudflare Realtime）</title>
       <link>https://blog.cloudflare.com/dos-protection-stun-turn</link>

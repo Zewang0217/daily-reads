@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T14:06:44+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 28,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "从九小时到一小时：Netflix 如何重构其片库机器学习平台",
+      "title_en": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "source": "Netflix Tech Blog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+      "published": "2026-12-28",
+      "insight": "Netflix 复盘发现，片库 ML 流水线的大部分时间都花在等待上，于是重构了为每部新片生成 artwork、clip、synopsis 与 tags、分级等资产的调度与执行路径，把端到端耗时从九小时压到一小时。",
+      "value": "识别流水线中的等待瓶颈，比优化单点算力更能带来数量级收益。",
+      "minutes": 12
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "Meta 的 Andromeda 如何每秒评估十亿级广告",
+      "title_en": "How Meta’s Andromeda Evaluates More Than a Billion Ads per Second",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more",
+      "published": "2026-12-28",
+      "insight": "文章拆解 Andromeda 如何在每秒十亿级广告候选上完成评估，重点在于把召回与排序的算力预算、模型分层和硬件约束放在同一张架构图里权衡。",
+      "value": "理解超大规模检索排序系统的分层取舍与算力预算分配。",
+      "minutes": 14
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "你无法强迫人们修东西：Colin Percival 访谈",
+      "title_en": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289",
+      "published": "2026-12-27",
+      "insight": "Simon Willison 指出，自从重度使用 coding agent 后，他对技术债的容忍度大幅下降：过去积累技术债是用短期速度换长期偿还，如今修复成本骤降，继续欠债已不再划算。",
+      "value": "AI 降低修复成本后，技术债的取舍公式需要重新计算。",
+      "minutes": 8
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "结束与开始",
+      "title_en": "Endings and Beginnings",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
+      "published": "2026-12-27",
+      "insight": "Armin Ronacher 的年终复盘梳理了 agentic engineering 的现状与下一步缺口，并警告：主动退出这场变革的人，恰恰是最需要参与引导方向的那批资深工程师。",
+      "value": "看清 Agent 工程的能力边界，以及资深工程师缺席的代价。",
+      "minutes": 10
+    }
+  ]
+}
