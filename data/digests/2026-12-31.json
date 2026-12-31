@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T13:35:54+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 26,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "Uber 不停机将 750PB 数据湖迁上云",
+      "title_en": "Uber Migrates its Huge Data Lake to the Cloud Without Halting Production",
+      "source": "InfoQ",
+      "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration",
+      "published": "2026-12-30",
+      "insight": "Uber 用三年把 750PB 的本地 Hadoop 数据湖迁到 GCP，全程生产不中断，关键做法是让数据湖长期以本地与云并存的混合形态运行，而不是一次性割接。",
+      "value": "超大规模迁移的渐进式混合架构与不停机切换策略，可直接借鉴。",
+      "minutes": 10
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "DoorDash 如何用 Transformer 决定首页先展示哪家店",
+      "title_en": "How DoorDash Uses a Transformer to Decide Which Stores We See First",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to",
+      "published": "2026-12-30",
+      "insight": "DoorDash 为首页店铺排序构建了首个 Transformer 模型，把候选店铺序列与用户上下文一起建模，替代传统逐条打分再排序的两段式流程。",
+      "value": "理解排序模型从特征工程到序列建模的架构取舍与落地路径。",
+      "minutes": 12
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "我的软件工作台",
+      "title_en": "The Software Setup",
+      "source": "Rands in Repose",
+      "url": "https://randsinrepose.com/archives/the-software-setup",
+      "published": "2026-12-24",
+      "insight": "作者把 90% 的工作放在桌面端完成，手机和平板只用于消费内容，并用标签而非单一扁平列表来组织写作素材，以支撑从文章到书籍的长期积累。",
+      "value": "个人工具链与信息组织方式，反映高效工程管理者的日常取舍。",
+      "minutes": 6
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "AI Agent 如何重塑医疗账单与保险博弈",
+      "title_en": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure",
+      "published": "2026-12-30",
+      "insight": "General Catalyst 收购一家 5.15 亿美元规模的医院系统作为 Agent 试验场，让 AI 接管医疗账单处理，而保险公司则用自家 Agent 反向对抗。",
+      "value": "看 Agent 在强对抗、强合规行业中的落地路径与商业闭环设计。",
+      "minutes": 18
+    }
+  ]
+}
