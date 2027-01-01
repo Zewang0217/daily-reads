@@ -5,7 +5,39 @@
     <link>https://zewang0217.github.io/daily-reads/</link>
     <description>每天 4 篇精选技术阅读：工程架构、系统设计、工程管理、产品与 Agent 前沿。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:35:54 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:03:47 +0000</lastBuildDate>
+    <item>
+      <title>重构 GitHub 的 DNS：打造更简单、更有韧性的技术栈（Re-architecting GitHub’s DNS: Building a simpler, more resilient stack）</title>
+      <link>https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack</link>
+      <guid isPermaLink="true">https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack</guid>
+      <pubDate>Fri, 01 Jan 2027 22:03:47 +0800</pubDate>
+      <category>硬核工程与业务构建</category>
+      <description>GitHub 内部 DNS 查询失败时，根因可能藏在解析器、权威服务器或记录同步系统三处，排查链路长且难以定位。文章复盘了如何把这三层收敛为更简单的栈，用更少的组件换取可观测性与故障隔离。 阅读价值：多组件 DNS 链路的故障定位与简化取舍，可直接借鉴到内部基础设施治理。（来源：GitHub Engineering）</description>
+    </item>
+    <item>
+      <title>互联网的隐形基础设施（The Hidden Infrastructure of the Internet）</title>
+      <link>https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the</link>
+      <guid isPermaLink="true">https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the</guid>
+      <pubDate>Fri, 01 Jan 2027 22:03:47 +0800</pubDate>
+      <category>系统设计与图解复刻</category>
+      <description>文章拆解了日常网络请求背后被忽略的隐藏层，从物理链路到协议栈逐层说明数据如何真正抵达对端。适合作为系统设计时补齐网络底层心智模型的图解材料。 阅读价值：补齐网络底层分层认知，为设计高可用链路提供图解参照。（来源：ByteByteGo）</description>
+    </item>
+    <item>
+      <title>2026 年度回顾（2026 in review.）</title>
+      <link>https://lethain.com/2026-in-review</link>
+      <guid isPermaLink="true">https://lethain.com/2026-in-review</guid>
+      <pubDate>Fri, 01 Jan 2027 22:03:47 +0800</pubDate>
+      <category>工程管理与团队交付</category>
+      <description>Will Larson 称这是他职业生涯中最混乱的一年，却学到了过去三四年才能积累的经验量。文章以连续第十年公开写目标的方式，复盘目标设定流程本身的问题与调整。 阅读价值：十年目标复盘方法论，帮助 Tech Lead 校准年度目标与个人成长节奏。（来源：Will Larson）</description>
+    </item>
+    <item>
+      <title>unkernel：编译到 WebAssembly 的真实 Linux 内核（unkernel）</title>
+      <link>https://simonwillison.net/2026/Dec/31/unkernel</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/31/unkernel</guid>
+      <pubDate>Fri, 01 Jan 2027 22:03:47 +0800</pubDate>
+      <category>产品 Taste 与 Agent 前沿</category>
+      <description>unkernel 把真实 Linux 内核编译成 WebAssembly，与 v86 模拟整台计算机不同，它直接处理系统调用，因此更小更快。这是把内核能力下沉到浏览器沙箱的一次极简路径尝试。 阅读价值：理解 syscall 直通式沙箱的取舍，启发轻量隔离与边缘执行设计。（来源：Simon Willison）</description>
+    </item>
     <item>
       <title>Uber 不停机将 750PB 数据湖迁上云（Uber Migrates its Huge Data Lake to the Cloud Without Halting Production）</title>
       <link>https://www.infoq.com/news/2026/12/uber-data-lake-migration</link>
@@ -453,38 +485,6 @@
       <pubDate>Fri, 11 Dec 2026 19:30:09 +0800</pubDate>
       <category>产品 Taste 与 Agent 前沿</category>
       <description>Lovable CTO 谈到给 100 个 coding agent 同一道题时，可以丢弃所有编译失败的答案，但全部通过时如何评判才是真问题。这揭示了 agent 产品里验证与择优机制比生成本身更关键。 阅读价值：启发：Agent 产品要设计可自动验证的判据，而非只优化生成质量。（来源：Latent Space）</description>
-    </item>
-    <item>
-      <title>Wise 架构演进：支撑全球账户的微服务拆分（Presentation: Evolving Wise Architecture to Power a Global Account）</title>
-      <link>https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</link>
-      <guid isPermaLink="true">https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity</guid>
-      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
-      <category>硬核工程与业务构建</category>
-      <description>Wise 把单体拆成 900+ 微服务，靠的是先解耦领域构建块、再谈服务边界，并明确列出模块化反模式的红旗清单。演讲者强调在快速交付与架构债之间做取舍，警惕过早抽象——拆分粒度由领域边界而非团队数量决定。 阅读价值：拆分前先定领域边界与反模式清单，避免过早抽象制造分布式单体。（来源：InfoQ）</description>
-    </item>
-    <item>
-      <title>Spotify 如何用 Portal 把 Claude Code 的 token 消耗降低 90%（How Spotify Used Portal to Reduce Claude Code Tokens by 90%）</title>
-      <link>https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce</link>
-      <guid isPermaLink="true">https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce</guid>
-      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
-      <category>系统设计与图解复刻</category>
-      <description>Spotify 构建 Portal 作为 Claude Code 与代码库之间的中间层，把大段上下文检索收敛成按需拉取的精准片段，token 消耗下降 90%。核心取舍是把上下文组装从模型侧移到工程侧，用结构化索引换取每次调用的输入体积。 阅读价值：上下文按需检索而非全量塞入，是 Agent 成本与准确率的关键杠杆。（来源：ByteByteGo）</description>
-    </item>
-    <item>
-      <title>工程团队正面临 Agent 归属权问题（Engineering has an agent ownership problem）</title>
-      <link>https://leaddev.com/ai/engineering-has-an-agent-ownership-problem</link>
-      <guid isPermaLink="true">https://leaddev.com/ai/engineering-has-an-agent-ownership-problem</guid>
-      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
-      <category>工程管理与团队交付</category>
-      <description>59% 的组织曾两次遭遇同一类 Agent 事故，说明 Agent 上线后缺少明确的责任人与复盘闭环。文章主张像对待生产服务一样为每个 Agent 指定 owner、定义 SLO 与事故流程，而不是让它们停留在实验脚本状态。 阅读价值：给每个 Agent 指定 owner 与事故流程，避免同类故障重复发生。（来源：LeadDev）</description>
-    </item>
-    <item>
-      <title>当 Agent 开始自己查数据，亚马逊押注 DuckDB</title>
-      <link>http://www.geekpark.net/news/375231</link>
-      <guid isPermaLink="true">http://www.geekpark.net/news/375231</guid>
-      <pubDate>Thu, 10 Dec 2026 20:28:21 +0800</pubDate>
-      <category>产品 Taste 与 Agent 前沿</category>
-      <description>AWS 在 re:Invent 上把 DuckDB 推上主舞台，主张开发者和 AI Agent 用同一套查询语言调动旗下各类数据分析服务，为 Agent 重构云基础设施。核心判断是 Agent 能否干活取决于能否从企业自有数据库取到真实答案，而非模型编造猜测。 阅读价值：让 Agent 直连结构化数据查询层，比堆模型更能解决真实业务问题。（来源：极客公园）</description>
     </item>
   </channel>
 </rss>

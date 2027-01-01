@@ -1,0 +1,56 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T14:03:47+00:00",
+  "model": "deepseek-chat",
+  "candidate_count": 29,
+  "items": [
+    {
+      "category": "硬核工程与业务构建",
+      "category_id": "engineering",
+      "title_zh": "重构 GitHub 的 DNS：打造更简单、更有韧性的技术栈",
+      "title_en": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "source": "GitHub Engineering",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
+      "published": "2026-12-28",
+      "insight": "GitHub 内部 DNS 查询失败时，根因可能藏在解析器、权威服务器或记录同步系统三处，排查链路长且难以定位。文章复盘了如何把这三层收敛为更简单的栈，用更少的组件换取可观测性与故障隔离。",
+      "value": "多组件 DNS 链路的故障定位与简化取舍，可直接借鉴到内部基础设施治理。",
+      "minutes": 12
+    },
+    {
+      "category": "系统设计与图解复刻",
+      "category_id": "design",
+      "title_zh": "互联网的隐形基础设施",
+      "title_en": "The Hidden Infrastructure of the Internet",
+      "source": "ByteByteGo",
+      "url": "https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the",
+      "published": "2026-12-31",
+      "insight": "文章拆解了日常网络请求背后被忽略的隐藏层，从物理链路到协议栈逐层说明数据如何真正抵达对端。适合作为系统设计时补齐网络底层心智模型的图解材料。",
+      "value": "补齐网络底层分层认知，为设计高可用链路提供图解参照。",
+      "minutes": 10
+    },
+    {
+      "category": "工程管理与团队交付",
+      "category_id": "management",
+      "title_zh": "2026 年度回顾",
+      "title_en": "2026 in review.",
+      "source": "Will Larson",
+      "url": "https://lethain.com/2026-in-review",
+      "published": "2026-12-20",
+      "insight": "Will Larson 称这是他职业生涯中最混乱的一年，却学到了过去三四年才能积累的经验量。文章以连续第十年公开写目标的方式，复盘目标设定流程本身的问题与调整。",
+      "value": "十年目标复盘方法论，帮助 Tech Lead 校准年度目标与个人成长节奏。",
+      "minutes": 15
+    },
+    {
+      "category": "产品 Taste 与 Agent 前沿",
+      "category_id": "product",
+      "title_zh": "unkernel：编译到 WebAssembly 的真实 Linux 内核",
+      "title_en": "unkernel",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/31/unkernel",
+      "published": "2026-12-31",
+      "insight": "unkernel 把真实 Linux 内核编译成 WebAssembly，与 v86 模拟整台计算机不同，它直接处理系统调用，因此更小更快。这是把内核能力下沉到浏览器沙箱的一次极简路径尝试。",
+      "value": "理解 syscall 直通式沙箱的取舍，启发轻量隔离与边缘执行设计。",
+      "minutes": 6
+    }
+  ]
+}

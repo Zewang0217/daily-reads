@@ -18,7 +18,7 @@
           <h1 class="site-title"><a href="./">每日四篇</a></h1>
           <p class="tagline">工程 · 系统设计 · 管理 · 产品与 Agent</p>
         </div>
-        <p class="stats">15 天 / 60 篇</p>
+        <p class="stats">16 天 / 64 篇</p>
       </div>
     </header>
 
@@ -34,6 +34,105 @@
         </div>
       </div>
 
+      <section class="day" id="2027-01-01">
+        <h2 class="day-title">
+          <time datetime="2027-01-01">2027-01-01</time>
+          <span class="weekday">周五</span>
+          <span class="day-count">4 篇</span>
+        </h2>
+        <article class="card cat-engineering" data-cat="engineering">
+          <div class="card-top">
+            <span class="badge">硬核工程与业务构建</span>
+            <span class="source">GitHub Engineering</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack" target="_blank" rel="noopener">重构 GitHub 的 DNS：打造更简单、更有韧性的技术栈</a>
+<span class="en">Re-architecting GitHub’s DNS: Building a simpler, more resilient stack</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>GitHub 内部 DNS 查询失败时，根因可能藏在解析器、权威服务器或记录同步系统三处，排查链路长且难以定位。文章复盘了如何把这三层收敛为更简单的栈，用更少的组件换取可观测性与故障隔离。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>多组件 DNS 链路的故障定位与简化取舍，可直接借鉴到内部基础设施治理。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">12 分钟</span>
+            <a class="read" href="https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-design" data-cat="design">
+          <div class="card-top">
+            <span class="badge">系统设计与图解复刻</span>
+            <span class="source">ByteByteGo</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the" target="_blank" rel="noopener">互联网的隐形基础设施</a>
+<span class="en">The Hidden Infrastructure of the Internet</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>文章拆解了日常网络请求背后被忽略的隐藏层，从物理链路到协议栈逐层说明数据如何真正抵达对端。适合作为系统设计时补齐网络底层心智模型的图解材料。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>补齐网络底层分层认知，为设计高可用链路提供图解参照。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">10 分钟</span>
+            <a class="read" href="https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-management" data-cat="management">
+          <div class="card-top">
+            <span class="badge">工程管理与团队交付</span>
+            <span class="source">Will Larson</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://lethain.com/2026-in-review" target="_blank" rel="noopener">2026 年度回顾</a>
+<span class="en">2026 in review.</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>Will Larson 称这是他职业生涯中最混乱的一年，却学到了过去三四年才能积累的经验量。文章以连续第十年公开写目标的方式，复盘目标设定流程本身的问题与调整。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>十年目标复盘方法论，帮助 Tech Lead 校准年度目标与个人成长节奏。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">15 分钟</span>
+            <a class="read" href="https://lethain.com/2026-in-review" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+        <article class="card cat-product" data-cat="product">
+          <div class="card-top">
+            <span class="badge">产品 Taste 与 Agent 前沿</span>
+            <span class="source">Simon Willison</span>
+          </div>
+          <h3 class="card-title">
+            <a href="https://simonwillison.net/2026/Dec/31/unkernel" target="_blank" rel="noopener">unkernel：编译到 WebAssembly 的真实 Linux 内核</a>
+<span class="en">unkernel</span>          </h3>
+          <dl class="meta">
+            <div>
+              <dt>核心洞察</dt>
+              <dd>unkernel 把真实 Linux 内核编译成 WebAssembly，与 v86 模拟整台计算机不同，它直接处理系统调用，因此更小更快。这是把内核能力下沉到浏览器沙箱的一次极简路径尝试。</dd>
+            </div>
+            <div>
+              <dt>阅读价值</dt>
+              <dd>理解 syscall 直通式沙箱的取舍，启发轻量隔离与边缘执行设计。</dd>
+            </div>
+          </dl>
+          <div class="card-foot">
+            <span class="minutes">6 分钟</span>
+            <a class="read" href="https://simonwillison.net/2026/Dec/31/unkernel" target="_blank" rel="noopener">阅读原文 →</a>
+          </div>
+        </article>
+      </section>
       <section class="day" id="2026-12-31">
         <h2 class="day-title">
           <time datetime="2026-12-31">2026-12-31</time>
